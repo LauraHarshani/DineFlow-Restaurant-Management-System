@@ -6,6 +6,14 @@ import AdminLayout from '../layouts/MainLayout/AdminLayout';
 import LoginPage from '../features/authentication/LoginPage';
 import UserProfilePage from '../features/authentication/UserProfilePage';
 import DashboardPage from '../features/dashboard/DashboardPage';
+import EmployeeManagementPage from '../features/user-management/EmployeeManagementPage';
+import AddEmployeePage from '../features/user-management/AddEmployeePage';
+import EmployeeProfilePage from '../features/user-management/EmployeeProfilePage';
+import EditEmployeePage from '../features/user-management/EditEmployeePage';
+import AttendanceManagementPage from '../features/attendance/AttendanceManagementPage';
+import RecordAttendancePage from '../features/attendance/RecordAttendancePage';
+import EditAttendancePage from '../features/attendance/EditAttendancePage';
+import StaffAttendanceProfilePage from '../features/attendance/StaffAttendanceProfilePage';
 import BillingLayoutPage from '../features/billing/BillingLayoutPage';
 import InventoryLayoutPage from '../features/inventory/InventoryLayoutPage';
 import { ALL_STAFF_ROLES, ROLES } from '../constants/roles';
@@ -69,15 +77,10 @@ export default function AppRoutes() {
             <Route element={<AdminLayout />}>
               {/* Accessible to all authenticated staff roles */}
               <Route path="/dashboard" element={<DashboardPage />} />
-              <Route
-                path="/attendance"
-                element={
-                  <PlaceholderPage
-                    title="Attendance & Leave"
-                    description="Sprint 2 attendance tracking and leave approvals."
-                  />
-                }
-              />
+              <Route path="/attendance" element={<AttendanceManagementPage />} />
+              <Route path="/attendance/record" element={<RecordAttendancePage />} />
+              <Route path="/attendance/:id/edit" element={<EditAttendancePage />} />
+              <Route path="/attendance/staff/:id" element={<StaffAttendanceProfilePage />} />
               <Route path="/profile" element={<UserProfilePage />} />
               <Route
                 path="/notifications"
@@ -156,15 +159,10 @@ export default function AppRoutes() {
                   <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.HR]} />
                 }
               >
-                <Route
-                  path="/employees"
-                  element={
-                    <PlaceholderPage
-                      title="Employees"
-                      description="Sprint 2 employee management module."
-                    />
-                  }
-                />
+                <Route path="/employees" element={<EmployeeManagementPage />} />
+                <Route path="/employees/new" element={<AddEmployeePage />} />
+                <Route path="/employees/:id" element={<EmployeeProfilePage />} />
+                <Route path="/employees/:id/edit" element={<EditEmployeePage />} />
               </Route>
 
               {/* Admin & Manager Only */}
