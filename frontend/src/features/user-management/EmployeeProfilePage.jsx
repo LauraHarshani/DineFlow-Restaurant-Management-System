@@ -162,6 +162,12 @@ export default function EmployeeProfilePage() {
               </p>
             </div>
             <div>
+              <p className="text-[12px] text-muted">NIC Number</p>
+              <p className="mt-0.5 text-[14px] font-medium text-slate-900">
+                {employee.nic || 'Not provided'}
+              </p>
+            </div>
+            <div>
               <p className="text-[12px] text-muted">Joined Date</p>
               <p className="mt-0.5 text-[14px] font-medium text-slate-900">
                 {employee.joinedDate}
@@ -171,6 +177,12 @@ export default function EmployeeProfilePage() {
               <p className="text-[12px] text-muted">Assigned Shift Schedule</p>
               <p className="mt-0.5 text-[14px] font-medium text-slate-900">
                 {employee.shift}
+              </p>
+            </div>
+            <div>
+              <p className="text-[12px] text-muted">Emergency Contact</p>
+              <p className="mt-0.5 text-[14px] font-medium text-slate-900">
+                {employee.emergencyContact || 'Not provided'}
               </p>
             </div>
           </div>

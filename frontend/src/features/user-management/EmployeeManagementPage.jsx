@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Users,
   CheckCircle2,
@@ -13,6 +13,7 @@ import {
   ArrowRight,
   BarChart3,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 import Button from '../../components/common/Button';
 import SearchBar from '../../components/common/SearchBar';
@@ -27,11 +28,17 @@ import {
   getInitials,
 } from './employeeMockData';
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 25;
 
 export default function EmployeeManagementPage() {
   const navigate = useNavigate();
+  const location = useLocation();
 
+  const [bannerMessage, setBannerMessage] = useState(
+    location.state?.createdEmployeeName
+      ? `Employee account created for ${location.state.createdEmployeeName}.`
+      : ''
+  );
   const [employees, setEmployees] = useState(INITIAL_EMPLOYEES);
   const [searchTerm, setSearchTerm] = useState('');
   const [roleFilter, setRoleFilter] = useState('All Roles');
@@ -260,6 +267,24 @@ export default function EmployeeManagementPage() {
 
   return (
     <div className="space-y-6">
+      {/* Success Notification Banner */}
+      {bannerMessage && (
+        <div className="flex items-center justify-between gap-3 rounded-[10px] border border-[#BBF7D0] bg-[#DCFCE7] px-4 py-3 text-[13px] font-medium text-[#15803D]">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <span>{bannerMessage}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setBannerMessage('')}
+            className="rounded p-1 hover:bg-[#BBF7D0]/60"
+            aria-label="Dismiss notification"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div>

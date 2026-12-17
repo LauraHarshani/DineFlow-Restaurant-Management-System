@@ -24,6 +24,8 @@ export default function EditEmployeePage() {
     name: employee.name,
     email: employee.email,
     phone: employee.phone,
+    nic: employee.nic || '',
+    emergencyContact: employee.emergencyContact || '',
     role: employee.role,
     shift: employee.shift,
     status: employee.status,
@@ -120,16 +122,51 @@ export default function EditEmployeePage() {
               />
             </div>
 
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1.5 block text-[13px] font-medium text-slate-800">
+                  Phone Number
+                </label>
+                <input
+                  type="text"
+                  value={formData.phone}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, phone: e.target.value }))
+                  }
+                  className="h-10 w-full rounded-[6px] border border-input-border bg-white px-3 text-[14px] text-body-text focus:border-primary focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-[13px] font-medium text-slate-800">
+                  NIC Number
+                </label>
+                <input
+                  type="text"
+                  value={formData.nic}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, nic: e.target.value }))
+                  }
+                  placeholder="e.g., 199624801924"
+                  className="h-10 w-full rounded-[6px] border border-input-border bg-white px-3 text-[14px] text-body-text focus:border-primary focus:outline-none"
+                />
+              </div>
+            </div>
+
             <div>
               <label className="mb-1.5 block text-[13px] font-medium text-slate-800">
-                Phone Number
+                Emergency Contact
               </label>
               <input
                 type="text"
-                value={formData.phone}
+                value={formData.emergencyContact}
                 onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, phone: e.target.value }))
+                  setFormData((prev) => ({
+                    ...prev,
+                    emergencyContact: e.target.value,
+                  }))
                 }
+                placeholder="Contact name & phone"
                 className="h-10 w-full rounded-[6px] border border-input-border bg-white px-3 text-[14px] text-body-text focus:border-primary focus:outline-none"
               />
             </div>

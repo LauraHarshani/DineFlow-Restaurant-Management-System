@@ -14,6 +14,7 @@ import AttendanceManagementPage from '../features/attendance/AttendanceManagemen
 import RecordAttendancePage from '../features/attendance/RecordAttendancePage';
 import EditAttendancePage from '../features/attendance/EditAttendancePage';
 import StaffAttendanceProfilePage from '../features/attendance/StaffAttendanceProfilePage';
+import SalesReportsPage from '../features/reports/SalesReportsPage';
 import BillingLayoutPage from '../features/billing/BillingLayoutPage';
 import InventoryLayoutPage from '../features/inventory/InventoryLayoutPage';
 import { ALL_STAFF_ROLES, ROLES } from '../constants/roles';
@@ -185,15 +186,7 @@ export default function AppRoutes() {
                     />
                   }
                 />
-                <Route
-                  path="/reports"
-                  element={
-                    <PlaceholderPage
-                      title="Sales & Financial Reports"
-                      description="Sprint 2 financial analytics and exports."
-                    />
-                  }
-                />
+                <Route path="/reports" element={<SalesReportsPage />} />
               </Route>
 
               {/* Admin Only */}

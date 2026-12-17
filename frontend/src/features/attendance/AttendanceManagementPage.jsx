@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   UserCheck,
   Clock,
@@ -11,11 +11,14 @@ import {
   Save,
   Check,
   X,
+  CheckCircle2,
 } from 'lucide-react';
 import Button from '../../components/common/Button';
 import SearchBar from '../../components/common/SearchBar';
 import StatusBadge from '../../components/common/StatusBadge';
 import Table from '../../components/common/Table';
+import { useAuth } from '../../context/AuthContext';
+import { ROLES } from '../../constants/roles';
 import {
   ATTENDANCE_ROLES,
   ATTENDANCE_STATUSES,
@@ -30,7 +33,20 @@ const PAGE_SIZE = 25;
 
 export default function AttendanceManagementPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
 
+  const canManageAttendance = [ROLES.ADMIN, ROLES.MANAGER, ROLES.HR].includes(
+    user?.role
+  );
+
+  const initialBanner = location.state?.savedEmployee
+    ? `Attendance record saved for ${location.state.savedEmployee}.`
+    : location.state?.updatedRecordId
+      ? `Attendance record ${location.state.updatedRecordId} updated successfully.`
+      : '';
+
+  const [bannerMessage, setBannerMessage] = useState(initialBanner);
   const [selectedDate, setSelectedDate] = useState('2026-12-07');
   const [records, setRecords] = useState(INITIAL_ATTENDANCE_RECORDS);
   const [leaveRequests, setLeaveRequests] = useState(INITIAL_LEAVE_REQUESTS);
@@ -52,7 +68,8 @@ export default function AttendanceManagementPage() {
   const [showLeaveForm, setShowLeaveForm] = useState(false);
   const [leaveForm, setLeaveForm] = useState({
     employeeId: 'EMP-022',
-    dateRange: '',
+    startDate: '2026-12-15',
+    endDate: '2026-12-16',
     reason: '',
   });
 
@@ -87,6 +104,7 @@ export default function AttendanceManagementPage() {
   );
 
   const handleLeaveDecision = (leaveId, decision) => {
+    if (!canManageAttendance) return;
     setLeaveRequests((prev) =>
       prev.map((item) =>
         item.id === leaveId ? { ...item, status: decision } : item
@@ -97,7 +115,12 @@ export default function AttendanceManagementPage() {
   const handleSubmitLeave = (event) => {
     event.preventDefault();
     const staff = STAFF_OPTIONS.find((s) => s.id === leaveForm.employeeId);
-    if (!staff || !leaveForm.dateRange.trim() || !leaveForm.reason.trim()) return;
+    if (!staff || !leaveForm.startDate || !leaveForm.reason.trim()) return;
+
+    const formattedRange =
+      leaveForm.endDate && leaveForm.endDate !== leaveForm.startDate
+        ? `${leaveForm.startDate} – ${leaveForm.endDate}`
+        : leaveForm.startDate;
 
     setLeaveRequests((prev) => [
       {
@@ -105,14 +128,20 @@ export default function AttendanceManagementPage() {
         employeeId: staff.id,
         name: staff.name,
         role: staff.role,
-        dateRange: leaveForm.dateRange.trim(),
+        dateRange: formattedRange,
         reason: leaveForm.reason.trim(),
         status: 'Pending',
       },
       ...prev,
     ]);
-    setLeaveForm({ employeeId: 'EMP-022', dateRange: '', reason: '' });
+    setLeaveForm({
+      employeeId: 'EMP-022',
+      startDate: '2026-12-15',
+      endDate: '2026-12-16',
+      reason: '',
+    });
     setShowLeaveForm(false);
+    setBannerMessage(`Leave request submitted for ${staff.name}.`);
   };
 
   const handleSaveQuickAttendance = (event) => {
@@ -279,19 +308,21 @@ export default function AttendanceManagementPage() {
           >
             <Eye className="h-4 w-4" />
           </button>
-          <button
-            type="button"
-            onClick={() =>
-              navigate(`/attendance/${row.recordId}/edit`, {
-                state: { record: row },
-              })
-            }
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-divider bg-white text-primary hover:bg-primary-light/40"
-            title="Edit Attendance Record"
-            aria-label={`Edit ${row.name} attendance`}
-          >
-            <Pencil className="h-4 w-4" />
-          </button>
+          {canManageAttendance && (
+            <button
+              type="button"
+              onClick={() =>
+                navigate(`/attendance/${row.recordId}/edit`, {
+                  state: { record: row },
+                })
+              }
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-divider bg-white text-primary hover:bg-primary-light/40"
+              title="Edit Attendance Record"
+              aria-label={`Edit ${row.name} attendance`}
+            >
+              <Pencil className="h-4 w-4" />
+            </button>
+          )}
         </div>
       ),
     },
@@ -299,6 +330,24 @@ export default function AttendanceManagementPage() {
 
   return (
     <div className="space-y-6">
+      {/* Success Notification Banner */}
+      {bannerMessage && (
+        <div className="flex items-center justify-between gap-3 rounded-[10px] border border-[#BBF7D0] bg-[#DCFCE7] px-4 py-3 text-[13px] font-medium text-[#15803D]">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <span>{bannerMessage}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setBannerMessage('')}
+            className="rounded p-1 hover:bg-[#BBF7D0]/60"
+            aria-label="Dismiss notification"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div>
@@ -537,7 +586,10 @@ export default function AttendanceManagementPage() {
               onSubmit={handleSubmitLeave}
               className="mt-4 space-y-3 rounded-[8px] border border-divider bg-slate-50/70 p-4"
             >
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-[12px] font-medium text-slate-700">
+                  Employee
+                </label>
                 <select
                   value={leaveForm.employeeId}
                   onChange={(e) =>
@@ -546,7 +598,7 @@ export default function AttendanceManagementPage() {
                       employeeId: e.target.value,
                     }))
                   }
-                  className="h-9 rounded-[6px] border border-input-border bg-white px-2.5 text-[13px] text-body-text"
+                  className="h-9 w-full rounded-[6px] border border-input-border bg-white px-2.5 text-[13px] text-body-text"
                 >
                   {STAFF_OPTIONS.map((staff) => (
                     <option key={staff.id} value={staff.id}>
@@ -554,30 +606,62 @@ export default function AttendanceManagementPage() {
                     </option>
                   ))}
                 </select>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-[12px] font-medium text-slate-700">
+                    Start Date
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={leaveForm.startDate}
+                    onChange={(e) =>
+                      setLeaveForm((prev) => ({
+                        ...prev,
+                        startDate: e.target.value,
+                      }))
+                    }
+                    className="h-9 w-full rounded-[6px] border border-input-border bg-white px-2.5 text-[13px] text-body-text"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-[12px] font-medium text-slate-700">
+                    End Date
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    min={leaveForm.startDate}
+                    value={leaveForm.endDate}
+                    onChange={(e) =>
+                      setLeaveForm((prev) => ({
+                        ...prev,
+                        endDate: e.target.value,
+                      }))
+                    }
+                    className="h-9 w-full rounded-[6px] border border-input-border bg-white px-2.5 text-[13px] text-body-text"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-[12px] font-medium text-slate-700">
+                  Reason
+                </label>
                 <input
                   type="text"
                   required
-                  value={leaveForm.dateRange}
+                  value={leaveForm.reason}
                   onChange={(e) =>
-                    setLeaveForm((prev) => ({
-                      ...prev,
-                      dateRange: e.target.value,
-                    }))
+                    setLeaveForm((prev) => ({ ...prev, reason: e.target.value }))
                   }
-                  placeholder="e.g., 15 Dec – 16 Dec 2026"
-                  className="h-9 rounded-[6px] border border-input-border bg-white px-2.5 text-[13px] text-body-text"
+                  placeholder="Reason for leave..."
+                  className="h-9 w-full rounded-[6px] border border-input-border bg-white px-2.5 text-[13px] text-body-text"
                 />
               </div>
-              <input
-                type="text"
-                required
-                value={leaveForm.reason}
-                onChange={(e) =>
-                  setLeaveForm((prev) => ({ ...prev, reason: e.target.value }))
-                }
-                placeholder="Reason for leave..."
-                className="h-9 w-full rounded-[6px] border border-input-border bg-white px-2.5 text-[13px] text-body-text"
-              />
+
               <div className="flex justify-end gap-2">
                 <Button
                   type="button"
@@ -609,24 +693,28 @@ export default function AttendanceManagementPage() {
                 </div>
 
                 {req.status === 'Pending' ? (
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleLeaveDecision(req.id, 'Approved')}
-                      className="inline-flex h-8 items-center gap-1 rounded-[6px] bg-success px-3 text-[12px] font-medium text-white hover:bg-success-strong"
-                    >
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Approve</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleLeaveDecision(req.id, 'Rejected')}
-                      className="inline-flex h-8 items-center gap-1 rounded-[6px] bg-danger px-3 text-[12px] font-medium text-white hover:bg-danger-strong"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                      <span>Reject</span>
-                    </button>
-                  </div>
+                  canManageAttendance ? (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleLeaveDecision(req.id, 'Approved')}
+                        className="inline-flex h-8 items-center gap-1 rounded-[6px] bg-success px-3 text-[12px] font-medium text-white hover:bg-success-strong"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Approve</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleLeaveDecision(req.id, 'Rejected')}
+                        className="inline-flex h-8 items-center gap-1 rounded-[6px] bg-danger px-3 text-[12px] font-medium text-white hover:bg-danger-strong"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                        <span>Reject</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <StatusBadge label="Pending Review" variant="warning" />
+                  )
                 ) : (
                   <StatusBadge
                     label={req.status}
