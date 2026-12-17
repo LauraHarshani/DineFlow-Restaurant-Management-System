@@ -477,9 +477,9 @@ export default function PaymentResultPage() {
               icon={<FileText />}
               onClick={() =>
                 navigate(
-                  `/invoices/${order.id}?receipt=${transaction.id}`
+                    `/billing/invoices/${order.id}?receipt=${transaction.id}`
                 )
-              }
+             }
             >
               View Invoice &amp; Receipt
             </Button>

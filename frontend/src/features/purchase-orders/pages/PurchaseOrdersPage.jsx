@@ -148,7 +148,7 @@ export default function PurchaseOrdersPage() {
           </div>
 
           <button
-            onClick={() => navigate('/purchase-orders/new')}
+            onClick={() => navigate('/inventory/purchase-orders/new')}
             className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-700"
           >
             <Plus size={18} />
@@ -323,7 +323,7 @@ export default function PurchaseOrdersPage() {
                       <td className="px-5 py-4 text-center">
                         <button
                           onClick={() =>
-                            navigate(`/purchase-orders/${order.id}`)
+                            navigate(`/inventory/purchase-orders/${order.id}`)
                           }
                           title="View purchase order"
                           className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
@@ -356,8 +356,8 @@ export default function PurchaseOrdersPage() {
 
                         <button
                           onClick={() =>
-                            navigate('/purchase-orders/new')
-                          }
+                              navigate('/inventory/purchase-orders/new')
+                            }
                           className="mt-4 flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
                         >
                           <Plus size={17} />

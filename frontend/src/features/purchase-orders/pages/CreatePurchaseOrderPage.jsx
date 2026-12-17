@@ -164,7 +164,7 @@ function CreatePurchaseOrderPage() {
         createdBy: 'Inventory Staff',
       })
 
-      navigate(`/purchase-orders/${newOrder.id}`)
+      navigate(`/inventory/purchase-orders/${newOrder.id}`)
     } catch (err) {
       setError(err.message || 'Unable to create the purchase order.')
       setIsSaving(false)
@@ -180,7 +180,7 @@ function CreatePurchaseOrderPage() {
           <div>
             <button
               type="button"
-              onClick={() => navigate('/purchase-orders')}
+              onClick={() => navigate('/inventory/purchase-orders')}
               className="mb-3 flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-blue-600"
             >
               <ArrowLeft size={17} />
@@ -486,7 +486,7 @@ function CreatePurchaseOrderPage() {
           <div className="flex flex-wrap justify-end gap-3">
             <button
               type="button"
-              onClick={() => navigate('/purchase-orders')}
+              onClick={() => navigate('/inventory/purchase-orders')}
               className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
               Cancel

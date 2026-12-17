@@ -138,7 +138,7 @@ export default function PaymentEntryPage() {
 
           <Button
             className="mt-5"
-            onClick={() => navigate(`/invoices/${order.id}`)}
+            onClick={() => navigate(`/billing/invoices/${order.id}`)}
           >
             View Invoice
           </Button>

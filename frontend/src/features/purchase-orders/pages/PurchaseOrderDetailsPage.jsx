@@ -161,7 +161,7 @@ function PurchaseOrderDetailsPage() {
 
           <button
             type="button"
-            onClick={() => navigate('/purchase-orders')}
+            onClick={() => navigate('/inventory/purchase-orders')}
             className="mt-6 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
           >
             Back to Purchase Orders
@@ -180,7 +180,7 @@ function PurchaseOrderDetailsPage() {
           <div>
             <button
               type="button"
-              onClick={() => navigate('/purchase-orders')}
+              onClick={() => navigate('/inventory/purchase-orders')}
               className="mb-3 flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-blue-600"
             >
               <ArrowLeft size={17} />

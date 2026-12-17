@@ -178,7 +178,7 @@ export default function InvoiceDetailsPage() {
 
           <Button
             className="mt-5"
-            onClick={() => navigate('/invoices')}
+            onClick={() => navigate('/billing/invoices')}
           >
             Back to Invoices
           </Button>

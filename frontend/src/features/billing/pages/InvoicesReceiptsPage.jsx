@@ -188,17 +188,17 @@ export default function InvoicesReceiptsPage() {
 
   // Open a selected invoice.
   function openInvoice(orderId) {
-    navigate(`/invoices/${orderId}`)
-  }
+  navigate(`/billing/invoices/${orderId}`)
+}
 
   // Open a receipt belonging to a particular payment.
   function openReceipt(receipt) {
-    navigate(
-      `/invoices/${receipt.orderId}?receipt=${encodeURIComponent(
-        receipt.id
-      )}`
-    )
-  }
+  navigate(
+    `/billing/invoices/${receipt.orderId}?receipt=${encodeURIComponent(
+      receipt.id
+    )}`
+  )
+}
 
   return (
     <div className="min-h-screen bg-app-background">

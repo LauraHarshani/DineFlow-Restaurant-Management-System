@@ -637,7 +637,7 @@ export default function InventoryManagementPage() {
 
             <button
               type="button"
-              onClick={() => navigate('/inventory/damaged-waste')}
+              onClick={() => navigate('/inventory/damaged-wasted')}
               className="flex min-h-[88px] items-center gap-3 rounded-lg border border-divider bg-white p-4 text-left transition-colors hover:border-amber-300 hover:bg-amber-50 focus:outline-none focus:ring-2 focus:ring-amber-200"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700">

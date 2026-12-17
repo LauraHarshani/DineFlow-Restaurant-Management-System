@@ -217,15 +217,15 @@ export default function BillingPaymentsPage() {
 
   // Open the invoice management page.
   function openInvoices() {
-    navigate('/invoices')
-  }
+  navigate('/billing/invoices')
+}
 
   // Open the selected invoice and receipt details.
   function openInvoice() {
-    if (!selectedOrder) return
+  if (!selectedOrder) return
 
-    navigate(`/invoices/${selectedOrder.id}`)
-  }
+  navigate(`/billing/invoices/${selectedOrder.id}`)
+}
 
   // Select a different customer order.
   function chooseOrder(orderId) {
@@ -624,7 +624,7 @@ export default function BillingPaymentsPage() {
                         variant="secondary"
                         icon={<Users />}
                         onClick={() =>
-                            navigate(`/split-billing/${selectedOrder.id}`)
+                            navigate(`/billing/split/${selectedOrder.id}`)
                         }
                         disabled={!bill || bill.remaining <= 0.005}
                         >

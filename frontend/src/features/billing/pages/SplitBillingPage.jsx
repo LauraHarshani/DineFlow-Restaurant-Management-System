@@ -776,10 +776,10 @@ export default function SplitBillingPage() {
     }
 
     navigate(
-      `/invoices/${selectedOrder.id}?receipt=${encodeURIComponent(
-        latestPayment.id
-      )}`
-    )
+        `/billing/invoices/${selectedOrder.id}?receipt=${encodeURIComponent(
+            latestPayment.id
+        )}`
+        )
   }
 
   // Overall payment information.
@@ -1255,9 +1255,9 @@ export default function SplitBillingPage() {
                               type="button"
                               onClick={() =>
                                 navigate(
-                                  `/invoices/${selectedOrder.id}?receipt=${encodeURIComponent(
+                                  `/billing/invoices/${selectedOrder.id}?receipt=${encodeURIComponent(
                                     payment.id
-                                  )}`
+                                    )}`
                                 )
                               }
                               className="inline-flex items-center gap-1 font-medium text-primary hover:underline"

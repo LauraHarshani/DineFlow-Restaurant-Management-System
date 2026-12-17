@@ -384,9 +384,7 @@ export default function StockAdjustmentsHistoryPage() {
             <button
               type="button"
               onClick={() =>
-                navigate(
-                  isHistoryPage ? '/inventory' : '/inventory'
-                )
+                navigate('/inventory')
               }
               aria-label="Back to inventory"
               className="rounded-md border border-divider p-2 hover:bg-slate-50"

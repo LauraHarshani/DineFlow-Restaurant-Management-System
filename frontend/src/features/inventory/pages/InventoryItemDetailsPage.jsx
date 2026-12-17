@@ -554,8 +554,7 @@ export default function InventoryItemDetailsPage() {
 
               <Button
                 variant="secondary"
-                disabled
-                title="Supplier and purchase order interfaces are scheduled for Sprint 2."
+                onClick={() => navigate('/inventory/purchase-orders/new')}
               >
                 Order from Supplier
               </Button>
