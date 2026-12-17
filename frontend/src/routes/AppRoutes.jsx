@@ -4,6 +4,8 @@ import ProtectedRoute from './ProtectedRoute';
 import PublicLayout from '../layouts/MainLayout/PublicLayout';
 import AdminLayout from '../layouts/MainLayout/AdminLayout';
 import LoginPage from '../features/authentication/LoginPage';
+import BillingLayoutPage from '../features/billing/BillingLayoutPage';
+import InventoryLayoutPage from '../features/inventory/InventoryLayoutPage';
 import { ALL_STAFF_ROLES, ROLES } from '../constants/roles';
 
 function PlaceholderPage({ title, description }) {
@@ -150,15 +152,7 @@ export default function AppRoutes() {
                     <PlaceholderPage title="Customers" description="Customer directory and history." />
                   }
                 />
-                <Route
-                  path="/billing"
-                  element={
-                    <PlaceholderPage
-                      title="Billing & Payments"
-                      description="Invoices, split bills, and payments."
-                    />
-                  }
-                />
+                <Route path="/billing" element={<BillingLayoutPage />} />
               </Route>
 
               {/* Inventory & Suppliers */}
@@ -167,15 +161,7 @@ export default function AppRoutes() {
                   <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.INVENTORY]} />
                 }
               >
-                <Route
-                  path="/inventory"
-                  element={
-                    <PlaceholderPage
-                      title="Inventory & Suppliers"
-                      description="Stock levels and supplier orders."
-                    />
-                  }
-                />
+                <Route path="/inventory" element={<InventoryLayoutPage />} />
               </Route>
 
               {/* Employees */}
