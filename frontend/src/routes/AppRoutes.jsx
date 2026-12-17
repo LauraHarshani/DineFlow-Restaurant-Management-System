@@ -4,6 +4,7 @@ import ProtectedRoute from './ProtectedRoute';
 import PublicLayout from '../layouts/MainLayout/PublicLayout';
 import AdminLayout from '../layouts/MainLayout/AdminLayout';
 import LoginPage from '../features/authentication/LoginPage';
+import UserProfilePage from '../features/authentication/UserProfilePage';
 import BillingLayoutPage from '../features/billing/BillingLayoutPage';
 import InventoryLayoutPage from '../features/inventory/InventoryLayoutPage';
 import { ALL_STAFF_ROLES, ROLES } from '../constants/roles';
@@ -84,15 +85,7 @@ export default function AppRoutes() {
                   />
                 }
               />
-              <Route
-                path="/profile"
-                element={
-                  <PlaceholderPage
-                    title="My Profile"
-                    description="Update personal details and change password (FR-006 & FR-007)."
-                  />
-                }
-              />
+              <Route path="/profile" element={<UserProfilePage />} />
               <Route
                 path="/notifications"
                 element={
@@ -214,15 +207,7 @@ export default function AppRoutes() {
 
               {/* Admin Only */}
               <Route element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}>
-                <Route
-                  path="/settings"
-                  element={
-                    <PlaceholderPage
-                      title="System Settings"
-                      description="Restaurant and system configurations."
-                    />
-                  }
-                />
+                <Route path="/settings" element={<UserProfilePage />} />
               </Route>
             </Route>
           </Route>
