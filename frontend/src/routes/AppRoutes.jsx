@@ -5,6 +5,7 @@ import PublicLayout from '../layouts/MainLayout/PublicLayout';
 import AdminLayout from '../layouts/MainLayout/AdminLayout';
 import LoginPage from '../features/authentication/LoginPage';
 import UserProfilePage from '../features/authentication/UserProfilePage';
+import DashboardPage from '../features/dashboard/DashboardPage';
 import BillingLayoutPage from '../features/billing/BillingLayoutPage';
 import InventoryLayoutPage from '../features/inventory/InventoryLayoutPage';
 import { ALL_STAFF_ROLES, ROLES } from '../constants/roles';
@@ -67,15 +68,7 @@ export default function AppRoutes() {
           <Route element={<ProtectedRoute allowedRoles={ALL_STAFF_ROLES} />}>
             <Route element={<AdminLayout />}>
               {/* Accessible to all authenticated staff roles */}
-              <Route
-                path="/dashboard"
-                element={
-                  <PlaceholderPage
-                    title="Admin & Manager Dashboard"
-                    description="Sprint 2 KPI cards, charts, and summaries will appear here."
-                  />
-                }
-              />
+              <Route path="/dashboard" element={<DashboardPage />} />
               <Route
                 path="/attendance"
                 element={
