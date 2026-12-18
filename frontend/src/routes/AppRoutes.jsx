@@ -96,6 +96,24 @@ export default function AppRoutes() {
               element={<PlaceholderPage title="Contact Us" description="Reach out to DineFlow." />}
             />
             <Route
+              path="/reviews"
+              element={
+                <PlaceholderPage
+                  title="Customer Reviews"
+                  description="Read and submit customer ratings and feedback."
+                />
+              }
+            />
+            <Route
+              path="/cart"
+              element={
+                <PlaceholderPage
+                  title="Shopping Cart"
+                  description="Review selected items and proceed to checkout."
+                />
+              }
+            />
+            <Route
               path="/qr-menu"
               element={
                 <PlaceholderPage title="Scan Table QR" description="Table QR ordering interface." />
