@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "../context/AuthContext";
+import { CartProvider } from "../context/CartContext";
 import ProtectedRoute from "./ProtectedRoute";
 import PublicLayout from "../layouts/MainLayout/PublicLayout";
 import AdminLayout from "../layouts/MainLayout/AdminLayout";
@@ -10,6 +11,15 @@ import DashboardPage from "../features/dashboard/DashboardPage";
 import MenuManagementPage from "../features/menu/MenuManagementPage";
 import CustomerManagementPage from "../features/customers/CustomerManagementPage";
 import DiscountManagementPage from "../features/promotions/DiscountManagementPage";
+
+// Customer Website
+import HomePage from "../features/other-modules/customer-website/HomePage";
+import CustomerMenuPage from "../features/other-modules/customer-website/CustomerMenuPage";
+import CartPage from "../features/other-modules/customer-website/CartPage";
+import AboutUsPage from "../features/other-modules/customer-website/AboutUsPage";
+import ContactUsPage from "../features/other-modules/customer-website/ContactUsPage";
+import ReviewsLoyaltyPage from "../features/other-modules/customer-website/ReviewsLoyaltyPage";
+import QrMenuPage from "../features/other-modules/customer-website/QrMenuPage";
 
 import EmployeeManagementPage from "../features/user-management/EmployeeManagementPage";
 import AddEmployeePage from "../features/user-management/AddEmployeePage";
@@ -81,300 +91,263 @@ function PlaceholderPage({ title, description }) {
 export default function AppRoutes() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          {/* Public Customer Website Routes */}
-          <Route element={<PublicLayout />}>
-            <Route
-              path="/"
-              element={
-                <PlaceholderPage
-                  title="Customer Home Page"
-                  description="DineFlow public landing page."
-                />
-              }
-            />
-            <Route
-              path="/menu"
-              element={
-                <PlaceholderPage
-                  title="Menu"
-                  description="Browse restaurant menu items."
-                />
-              }
-            />
-            <Route
-              path="/about"
-              element={
-                <PlaceholderPage
-                  title="About Us"
-                  description="Our restaurant story."
-                />
-              }
-            />
-            <Route
-              path="/reservations"
-              element={
-                <PlaceholderPage
-                  title="Table Reservations"
-                  description="Book a table online."
-                />
-              }
-            />
-            <Route
-              path="/contact"
-              element={
-                <PlaceholderPage
-                  title="Contact Us"
-                  description="Reach out to DineFlow."
-                />
-              }
-            />
-            <Route
-              path="/reviews"
-              element={
-                <PlaceholderPage
-                  title="Customer Reviews"
-                  description="Read and submit customer ratings and feedback."
-                />
-              }
-            />
-            <Route
-              path="/cart"
-              element={
-                <PlaceholderPage
-                  title="Shopping Cart"
-                  description="Review selected items and proceed to checkout."
-                />
-              }
-            />
-            <Route
-              path="/qr-menu"
-              element={
-                <PlaceholderPage
-                  title="Scan Table QR"
-                  description="Table QR ordering interface."
-                />
-              }
-            />
-          </Route>
-
-          {/* Authentication */}
-          <Route path="/login" element={<LoginPage />} />
-
-          {/* Protected Admin & Staff Portal */}
-          <Route element={<ProtectedRoute allowedRoles={ALL_STAFF_ROLES} />}>
-            <Route element={<AdminLayout />}>
-              {/* All authenticated staff */}
-              <Route path="/dashboard" element={<DashboardPage />} />
+      <CartProvider>
+        <BrowserRouter>
+          <Routes>
+            {/* Public Customer Website Routes */}
+            <Route element={<PublicLayout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/menu" element={<CustomerMenuPage />} />
+              <Route path="/about" element={<AboutUsPage />} />
               <Route
-                path="/attendance"
-                element={<AttendanceManagementPage />}
-              />
-              <Route
-                path="/attendance/record"
-                element={<RecordAttendancePage />}
-              />
-              <Route
-                path="/attendance/:id/edit"
-                element={<EditAttendancePage />}
-              />
-              <Route
-                path="/attendance/staff/:id"
-                element={<StaffAttendanceProfilePage />}
-              />
-              <Route path="/profile" element={<UserProfilePage />} />
-
-              <Route
-                path="/notifications"
+                path="/reservations"
                 element={
                   <PlaceholderPage
-                    title="All Notifications"
-                    description="View and manage all system alerts and notifications."
+                    title="Table Reservations"
+                    description="Book a table online."
                   />
                 }
               />
+              <Route path="/contact" element={<ContactUsPage />} />
+              <Route path="/reviews" element={<ReviewsLoyaltyPage />} />
+              <Route path="/cart" element={<CartPage />} />
+              <Route path="/qr-menu" element={<QrMenuPage />} />
+            </Route>
 
-              {/* Orders & Tables & Reservations */}
-              <Route
-                element={
-                  <ProtectedRoute
-                    allowedRoles={[
-                      ROLES.ADMIN,
-                      ROLES.MANAGER,
-                      ROLES.CASHIER,
-                      ROLES.WAITER,
-                    ]}
-                  />
-                }
-              >
-                {/* Orders */}
-                <Route path="/orders" element={<OrdersList />} />
-                <Route path="/orders/create" element={<CreateOrder />} />
-                <Route path="/orders/:orderId" element={<OrderDetails />} />
+            {/* Authentication */}
+            <Route path="/login" element={<LoginPage />} />
 
-                {/* Tables */}
-                <Route path="/tables" element={<TableOverview />} />
-                <Route path="/tables/add" element={<AddTable />} />
-
-                {/* Reservations */}
+            {/* Protected Admin & Staff Portal */}
+            <Route element={<ProtectedRoute allowedRoles={ALL_STAFF_ROLES} />}>
+              <Route element={<AdminLayout />}>
+                {/* All authenticated staff */}
+                <Route path="/dashboard" element={<DashboardPage />} />
                 <Route
-                  path="/tables/reservations"
-                  element={<ReservationsDashboard />}
+                  path="/attendance"
+                  element={<AttendanceManagementPage />}
                 />
                 <Route
-                  path="/tables/reservations/new"
-                  element={<NewReservation />}
+                  path="/attendance/record"
+                  element={<RecordAttendancePage />}
                 />
-              </Route>
-
-              {/* Kitchen Display System */}
-              <Route
-                element={
-                  <ProtectedRoute
-                    allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.KITCHEN]}
-                  />
-                }
-              >
-                <Route path="/kitchen" element={<KdsBoard />} />
                 <Route
-                  path="/kitchen/preparation-status"
-                  element={<FoodPreparationStatus />}
+                  path="/attendance/:id/edit"
+                  element={<EditAttendancePage />}
                 />
-              </Route>
+                <Route
+                  path="/attendance/staff/:id"
+                  element={<StaffAttendanceProfilePage />}
+                />
+                <Route path="/profile" element={<UserProfilePage />} />
 
-              {/* Customers & Billing */}
-              <Route
-                element={
-                  <ProtectedRoute
-                    allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.CASHIER]}
-                  />
-                }
-              >
-                <Route path="/customers" element={<CustomerManagementPage />} />
+                <Route
+                  path="/notifications"
+                  element={
+                    <PlaceholderPage
+                      title="All Notifications"
+                      description="View and manage all system alerts and notifications."
+                    />
+                  }
+                />
 
-                <Route path="/billing" element={<BillingLayoutPage />}>
-                  <Route index element={<BillingPaymentsPage />} />
-                  <Route
-                    path="payment/:orderId"
-                    element={<PaymentEntryPage />}
-                  />
-                  <Route
-                    path="payment-result/:orderId/:transactionId"
-                    element={<PaymentResultPage />}
-                  />
-                  <Route path="invoices" element={<InvoicesReceiptsPage />} />
-                  <Route
-                    path="invoices/:orderId"
-                    element={<InvoiceDetailsPage />}
-                  />
-                  <Route path="split" element={<SplitBillingPage />} />
-                  <Route path="split/:orderId" element={<SplitBillingPage />} />
-                  <Route path="refunds" element={<RefundsManagementPage />} />
-                </Route>
-              </Route>
+                {/* Orders & Tables & Reservations */}
+                <Route
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={[
+                        ROLES.ADMIN,
+                        ROLES.MANAGER,
+                        ROLES.CASHIER,
+                        ROLES.WAITER,
+                      ]}
+                    />
+                  }
+                >
+                  {/* Orders */}
+                  <Route path="/orders" element={<OrdersList />} />
+                  <Route path="/orders/create" element={<CreateOrder />} />
+                  <Route path="/orders/:orderId" element={<OrderDetails />} />
 
-              {/* Inventory, Suppliers, Purchase Orders & Stock Receiving */}
-              <Route
-                element={
-                  <ProtectedRoute
-                    allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.INVENTORY]}
-                  />
-                }
-              >
-                <Route path="/inventory" element={<InventoryLayoutPage />}>
-                  <Route index element={<InventoryManagementPage />} />
+                  {/* Tables */}
+                  <Route path="/tables" element={<TableOverview />} />
+                  <Route path="/tables/add" element={<AddTable />} />
 
+                  {/* Reservations */}
                   <Route
-                    path="adjustments"
-                    element={<StockAdjustmentsHistoryPage />}
+                    path="/tables/reservations"
+                    element={<ReservationsDashboard />}
                   />
                   <Route
-                    path="history"
-                    element={<StockAdjustmentsHistoryPage />}
-                  />
-
-                  <Route
-                    path="damaged-wasted"
-                    element={<DamagedWastedStockPage />}
-                  />
-                  <Route path="expiry" element={<ExpiryManagementPage />} />
-
-                  <Route
-                    path="suppliers"
-                    element={<SupplierManagementPage />}
-                  />
-
-                  <Route
-                    path="purchase-orders"
-                    element={<PurchaseOrdersPage />}
-                  />
-                  <Route
-                    path="purchase-orders/new"
-                    element={<CreatePurchaseOrderPage />}
-                  />
-                  <Route
-                    path="purchase-orders/:orderId"
-                    element={<PurchaseOrderDetailsPage />}
-                  />
-
-                  <Route path="receiving" element={<StockReceivingPage />} />
-
-                  <Route
-                    path=":itemId"
-                    element={<InventoryItemDetailsPage />}
+                    path="/tables/reservations/new"
+                    element={<NewReservation />}
                   />
                 </Route>
-              </Route>
 
-              {/* Employees */}
-              <Route
-                element={
-                  <ProtectedRoute
-                    allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.HR]}
+                {/* Kitchen Display System */}
+                <Route
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.KITCHEN]}
+                    />
+                  }
+                >
+                  <Route path="/kitchen" element={<KdsBoard />} />
+                  <Route
+                    path="/kitchen/preparation-status"
+                    element={<FoodPreparationStatus />}
                   />
-                }
-              >
-                <Route path="/employees" element={<EmployeeManagementPage />} />
-                <Route path="/employees/new" element={<AddEmployeePage />} />
-                <Route
-                  path="/employees/:id"
-                  element={<EmployeeProfilePage />}
-                />
-                <Route
-                  path="/employees/:id/edit"
-                  element={<EditEmployeePage />}
-                />
-              </Route>
+                </Route>
 
-              {/* Admin & Manager Only */}
-              <Route
-                element={
-                  <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER]} />
-                }
-              >
+                {/* Customers & Billing */}
                 <Route
-                  path="/menu-management"
-                  element={<MenuManagementPage />}
-                />
-                <Route
-                  path="/promotions"
-                  element={<DiscountManagementPage />}
-                />
-                <Route path="/reports" element={<SalesReportsPage />} />
-              </Route>
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.CASHIER]}
+                    />
+                  }
+                >
+                  <Route
+                    path="/customers"
+                    element={<CustomerManagementPage />}
+                  />
 
-              {/* Admin Only */}
-              <Route element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}>
-                <Route path="/settings" element={<UserProfilePage />} />
+                  <Route path="/billing" element={<BillingLayoutPage />}>
+                    <Route index element={<BillingPaymentsPage />} />
+                    <Route
+                      path="payment/:orderId"
+                      element={<PaymentEntryPage />}
+                    />
+                    <Route
+                      path="payment-result/:orderId/:transactionId"
+                      element={<PaymentResultPage />}
+                    />
+                    <Route path="invoices" element={<InvoicesReceiptsPage />} />
+                    <Route
+                      path="invoices/:orderId"
+                      element={<InvoiceDetailsPage />}
+                    />
+                    <Route path="split" element={<SplitBillingPage />} />
+                    <Route
+                      path="split/:orderId"
+                      element={<SplitBillingPage />}
+                    />
+                    <Route path="refunds" element={<RefundsManagementPage />} />
+                  </Route>
+                </Route>
+
+                {/* Inventory, Suppliers, Purchase Orders & Stock Receiving */}
+                <Route
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={[
+                        ROLES.ADMIN,
+                        ROLES.MANAGER,
+                        ROLES.INVENTORY,
+                      ]}
+                    />
+                  }
+                >
+                  <Route path="/inventory" element={<InventoryLayoutPage />}>
+                    <Route index element={<InventoryManagementPage />} />
+
+                    <Route
+                      path="adjustments"
+                      element={<StockAdjustmentsHistoryPage />}
+                    />
+                    <Route
+                      path="history"
+                      element={<StockAdjustmentsHistoryPage />}
+                    />
+
+                    <Route
+                      path="damaged-wasted"
+                      element={<DamagedWastedStockPage />}
+                    />
+                    <Route path="expiry" element={<ExpiryManagementPage />} />
+
+                    <Route
+                      path="suppliers"
+                      element={<SupplierManagementPage />}
+                    />
+
+                    <Route
+                      path="purchase-orders"
+                      element={<PurchaseOrdersPage />}
+                    />
+                    <Route
+                      path="purchase-orders/new"
+                      element={<CreatePurchaseOrderPage />}
+                    />
+                    <Route
+                      path="purchase-orders/:orderId"
+                      element={<PurchaseOrderDetailsPage />}
+                    />
+
+                    <Route path="receiving" element={<StockReceivingPage />} />
+
+                    <Route
+                      path=":itemId"
+                      element={<InventoryItemDetailsPage />}
+                    />
+                  </Route>
+                </Route>
+
+                {/* Employees */}
+                <Route
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.HR]}
+                    />
+                  }
+                >
+                  <Route
+                    path="/employees"
+                    element={<EmployeeManagementPage />}
+                  />
+                  <Route path="/employees/new" element={<AddEmployeePage />} />
+                  <Route
+                    path="/employees/:id"
+                    element={<EmployeeProfilePage />}
+                  />
+                  <Route
+                    path="/employees/:id/edit"
+                    element={<EditEmployeePage />}
+                  />
+                </Route>
+
+                {/* Admin & Manager Only */}
+                <Route
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={[ROLES.ADMIN, ROLES.MANAGER]}
+                    />
+                  }
+                >
+                  <Route
+                    path="/menu-management"
+                    element={<MenuManagementPage />}
+                  />
+                  <Route
+                    path="/promotions"
+                    element={<DiscountManagementPage />}
+                  />
+                  <Route path="/reports" element={<SalesReportsPage />} />
+                </Route>
+
+                {/* Admin Only */}
+                <Route
+                  element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}
+                >
+                  <Route path="/settings" element={<UserProfilePage />} />
+                </Route>
               </Route>
             </Route>
-          </Route>
 
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
+            {/* Fallback */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </CartProvider>
     </AuthProvider>
   );
 }
