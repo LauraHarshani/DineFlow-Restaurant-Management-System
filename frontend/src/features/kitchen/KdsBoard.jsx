@@ -30,18 +30,18 @@ export default function KdsBoard() {
 
   const filteredOrders = useMemo(() => {
     if (station === 'All Stations') return orders;
-    return orders.filter((o) =>
-      o.items.some((it) => it.station === station)
-    );
+    return orders.filter((o) => o.items.some((it) => it.station === station));
   }, [orders, station]);
 
-  const newOrders = filteredOrders.filter((o) => ['Confirmed', 'Sent to Kitchen', 'Pending'].includes(o.status));
+  const newOrders = filteredOrders.filter((o) =>
+    ['Confirmed', 'Sent to Kitchen', 'Pending'].includes(o.status)
+  );
   const preparingOrders = filteredOrders.filter((o) => o.status === 'Preparing');
   const readyOrders = filteredOrders.filter((o) => o.status === 'Ready');
 
   const elapsedStr = (createdAt) => {
     const mins = Math.max(0, Math.floor((Date.now() - new Date(createdAt).getTime()) / 60000));
-    const secs = Math.floor((((Date.now() - new Date(createdAt).getTime()) % 60000) / 1000));
+    const secs = Math.floor(((Date.now() - new Date(createdAt).getTime()) % 60000) / 1000);
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
@@ -49,16 +49,12 @@ export default function KdsBoard() {
     (Date.now() - new Date(createdAt).getTime()) / 60000 > 15;
 
   return (
-    <div className="space-y-6 p-6 bg-[#F8FAFC] min-h-screen" data-tick={tick}>
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-[12px] text-[#64748B]">DineFlow &gt; Admin &gt; Kitchen (KDS)</p>
-          <h1 className="text-[20px] font-semibold text-[#334155]">Kitchen Display System (KDS)</h1>
-        </div>
+    <div className="space-y-6" data-tick={tick}>
+      {/* Top Action (Breadcrumb Navbar එකේ තියෙන නිසා duplicate heading ඉවත් කර ඇත) */}
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <button
           onClick={() => navigate('/kitchen/preparation-status')}
-          className="h-[40px] rounded-md border border-[#E2E8F0] bg-white px-4 text-[13px] font-medium text-[#334155]"
+          className="h-[40px] rounded-md border border-[#E2E8F0] bg-white px-4 text-[13px] font-medium text-[#334155] hover:bg-slate-50"
         >
           Preparation Status →
         </button>
@@ -80,7 +76,8 @@ export default function KdsBoard() {
           ))}
         </div>
         <p className="text-[13px] text-[#64748B]">
-          New: <b>{newOrders.length}</b> · Preparing: <b>{preparingOrders.length}</b> · Ready: <b>{readyOrders.length}</b>
+          New: <b>{newOrders.length}</b> · Preparing: <b>{preparingOrders.length}</b> · Ready:{' '}
+          <b>{readyOrders.length}</b>
         </p>
       </div>
 
@@ -187,7 +184,7 @@ function Column({ title, dot, count, children }) {
           <span className={`h-2.5 w-2.5 rounded-full ${dotColor}`} />
           <h2 className="text-[15px] font-semibold text-[#334155]">{title}</h2>
         </div>
-        <span className="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#64748B] border border-[#E2E8F0]">
+        <span className="rounded-full border border-[#E2E8F0] bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#64748B]">
           {count}
         </span>
       </div>
@@ -196,10 +193,20 @@ function Column({ title, dot, count, children }) {
   );
 }
 
-function KdsCard({ order, elapsed, delayed, station, actionLabel, actionStyle, onAction, onToggleItem }) {
-  const visibleItems = station === 'All Stations'
-    ? order.items
-    : order.items.filter((it) => it.station === station);
+function KdsCard({
+  order,
+  elapsed,
+  delayed,
+  station,
+  actionLabel,
+  actionStyle,
+  onAction,
+  onToggleItem,
+}) {
+  const visibleItems =
+    station === 'All Stations'
+      ? order.items
+      : order.items.filter((it) => it.station === station);
 
   return (
     <div
@@ -223,7 +230,9 @@ function KdsCard({ order, elapsed, delayed, station, actionLabel, actionStyle, o
             )}
           </div>
           <p className="text-[12px] text-[#64748B]">
-            {order.tableId ? `Table ${order.tableId} (${order.type})` : `${order.type} ${order.counterNo || ''}`}
+            {order.tableId
+              ? `Table ${order.tableId} (${order.type})`
+              : `${order.type} ${order.counterNo || ''}`}
             {station !== 'All Stations' ? ` · ${station}` : ''}
           </p>
         </div>
@@ -247,8 +256,12 @@ function KdsCard({ order, elapsed, delayed, station, actionLabel, actionStyle, o
               className="mt-0.5 accent-[#2563EB]"
             />
             <div>
-              <p className="font-medium">{it.qty}x {it.name}</p>
-              {it.note && <p className="text-[11px] no-underline text-[#64748B]">{it.note}</p>}
+              <p className="font-medium">
+                {it.qty}x {it.name}
+              </p>
+              {it.note && (
+                <p className="text-[11px] text-[#64748B] no-underline">{it.note}</p>
+              )}
             </div>
           </label>
         ))}

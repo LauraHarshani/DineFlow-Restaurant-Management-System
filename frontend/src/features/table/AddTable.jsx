@@ -43,7 +43,7 @@ export default function AddTable() {
   };
 
   return (
-    <div className="space-y-4 p-6 bg-[#F8FAFC] min-h-screen">
+    <div className="space-y-4">
       <button
         onClick={() => navigate('/tables')}
         className="text-[13px] text-[#64748B] hover:text-[#334155]"
@@ -92,7 +92,9 @@ export default function AddTable() {
                 onChange={(e) => update('zone', e.target.value)}
                 className="mt-1 h-[42px] w-full rounded-md border border-[#CBD5E1] bg-white px-3 text-[14px]"
               >
-                {ZONES.map((z) => <option key={z}>{z}</option>)}
+                {ZONES.map((z) => (
+                  <option key={z}>{z}</option>
+                ))}
               </select>
             </Field>
             <Field label="Assigned Waiter">
@@ -101,7 +103,9 @@ export default function AddTable() {
                 onChange={(e) => update('waiter', e.target.value)}
                 className="mt-1 h-[42px] w-full rounded-md border border-[#CBD5E1] bg-white px-3 text-[14px]"
               >
-                {WAITERS.map((w) => <option key={w}>{w}</option>)}
+                {WAITERS.map((w) => (
+                  <option key={w}>{w}</option>
+                ))}
               </select>
             </Field>
             <Field label="Initial Status">
@@ -110,7 +114,9 @@ export default function AddTable() {
                 onChange={(e) => update('status', e.target.value)}
                 className="mt-1 h-[42px] w-full rounded-md border border-[#CBD5E1] bg-white px-3 text-[14px]"
               >
-                {['Available', 'Reserved', 'Cleaning'].map((s) => <option key={s}>{s}</option>)}
+                {['Available', 'Reserved', 'Cleaning'].map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
               </select>
             </Field>
             <Field label="Table Layout Shape">
@@ -119,7 +125,9 @@ export default function AddTable() {
                 onChange={(e) => update('shape', e.target.value)}
                 className="mt-1 h-[42px] w-full rounded-md border border-[#CBD5E1] bg-white px-3 text-[14px]"
               >
-                {SHAPES.map((s) => <option key={s}>{s}</option>)}
+                {SHAPES.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
               </select>
             </Field>
           </div>
@@ -166,7 +174,10 @@ export default function AddTable() {
           <div className="rounded-[10px] border border-[#E2E8F0] bg-slate-50 p-4">
             <div className="flex items-center justify-between">
               <span className="text-[15px] font-semibold text-[#334155]">
-                {form.id} <span className="text-[12px] font-normal text-[#64748B]">· {form.seats} Seats</span>
+                {form.id}{' '}
+                <span className="text-[12px] font-normal text-[#64748B]">
+                  · {form.seats} Seats
+                </span>
               </span>
               <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-[11px] font-medium text-green-700">
                 {form.status}
