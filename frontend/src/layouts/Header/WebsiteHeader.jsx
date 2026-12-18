@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Menu, X, QrCode, UtensilsCrossed } from 'lucide-react';
+import { Menu, X, QrCode, UtensilsCrossed, ShoppingCart } from 'lucide-react';
 import Button from '../../components/common/Button';
 
 const navLinks = [
@@ -9,6 +9,7 @@ const navLinks = [
   { label: 'About', to: '/about' },
   { label: 'Reservations', to: '/reservations' },
   { label: 'Contact', to: '/contact' },
+  { label: 'Review', to: '/reviews' },
 ];
 
 export default function WebsiteHeader() {
@@ -51,6 +52,15 @@ export default function WebsiteHeader() {
 
         {/* Desktop action buttons using shared Button component */}
         <div className="hidden items-center gap-2.5 md:flex">
+          <button
+            type="button"
+            onClick={() => navigate('/cart')}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-input-border bg-white text-body-text transition-colors hover:bg-slate-50 hover:text-primary"
+            aria-label="Open shopping cart"
+            title="Cart"
+          >
+            <ShoppingCart className="h-4 w-4" />
+          </button>
           <Button variant="secondary" onClick={() => navigate('/login')}>
             Sign In
           </Button>
@@ -97,6 +107,17 @@ export default function WebsiteHeader() {
             ))}
 
             <div className="flex flex-col gap-2 pt-3">
+              <Button
+                variant="secondary"
+                icon={<ShoppingCart />}
+                className="w-full"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  navigate('/cart');
+                }}
+              >
+                Cart
+              </Button>
               <Button
                 variant="secondary"
                 className="w-full"
