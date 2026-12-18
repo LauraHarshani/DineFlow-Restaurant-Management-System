@@ -52,7 +52,9 @@ export default function OrdersList() {
 
   const stats = useMemo(() => {
     const active = activeOrders.length;
-    const preparing = activeOrders.filter((o) => ['Preparing', 'Sent to Kitchen'].includes(o.status)).length;
+    const preparing = activeOrders.filter((o) =>
+      ['Preparing', 'Sent to Kitchen'].includes(o.status)
+    ).length;
     const ready = activeOrders.filter((o) => o.status === 'Ready').length;
     const revenue = historyOrders.reduce((sum, o) => sum + (o.total || 0), 0) || 186450;
     const dineIn = activeOrders.filter((o) => o.type === 'Dine-in').length;
@@ -71,16 +73,12 @@ export default function OrdersList() {
   }, [tab, activeOrders, historyOrders, typeFilter, statusFilter]);
 
   return (
-    <div className="space-y-6 p-6 bg-[#F8FAFC] min-h-screen">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-[12px] text-[#64748B]">DineFlow &gt; Admin &gt; Orders</p>
-          <h1 className="text-[20px] font-semibold text-[#334155]">Orders</h1>
-        </div>
+    <div className="space-y-6">
+      {/* Top Action Only (Breadcrumb Navbar එකේ තියෙන නිසා මෙතන ඉවත් කර ඇත) */}
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <button
           onClick={() => navigate('/orders/create')}
-          className="h-[40px] rounded-md bg-[#2563EB] px-4 text-[14px] font-medium text-white"
+          className="h-[40px] rounded-md bg-[#2563EB] px-4 text-[14px] font-medium text-white hover:bg-[#1D4ED8]"
         >
           🛒 Create Order
         </button>
@@ -91,7 +89,9 @@ export default function OrdersList() {
         <button
           onClick={() => setTab('active')}
           className={`rounded-md px-4 py-2 text-[13px] font-medium ${
-            tab === 'active' ? 'bg-[#2563EB] text-white' : 'border border-[#E2E8F0] bg-white text-[#334155]'
+            tab === 'active'
+              ? 'bg-[#2563EB] text-white'
+              : 'border border-[#E2E8F0] bg-white text-[#334155]'
           }`}
         >
           Active Orders
@@ -99,7 +99,9 @@ export default function OrdersList() {
         <button
           onClick={() => setTab('history')}
           className={`rounded-md px-4 py-2 text-[13px] font-medium ${
-            tab === 'history' ? 'bg-[#2563EB] text-white' : 'border border-[#E2E8F0] bg-white text-[#334155]'
+            tab === 'history'
+              ? 'bg-[#2563EB] text-white'
+              : 'border border-[#E2E8F0] bg-white text-[#334155]'
           }`}
         >
           Order History
@@ -141,9 +143,19 @@ export default function OrdersList() {
               className="h-[38px] rounded-md border border-[#CBD5E1] bg-white px-3 text-[13px]"
             >
               {[
-                'All Statuses', 'Pending', 'Confirmed', 'Sent to Kitchen', 'Preparing',
-                'Partially Ready', 'Ready', 'Served', 'Completed', 'Cancelled',
-              ].map((s) => <option key={s}>{s}</option>)}
+                'All Statuses',
+                'Pending',
+                'Confirmed',
+                'Sent to Kitchen',
+                'Preparing',
+                'Partially Ready',
+                'Ready',
+                'Served',
+                'Completed',
+                'Cancelled',
+              ].map((s) => (
+                <option key={s}>{s}</option>
+              ))}
             </select>
           </div>
           <span className="text-[12px] text-[#64748B]">
@@ -184,7 +196,12 @@ export default function OrdersList() {
                   <td className="px-4 py-3">
                     <p className="font-medium text-[#334155]">{o.type}</p>
                     <p className="text-[12px] text-[#64748B]">
-                      {o.tableId ? `Table ${o.tableId}` : o.counterNo ? `Counter ${o.counterNo}` : '—'} · {o.time}
+                      {o.tableId
+                        ? `Table ${o.tableId}`
+                        : o.counterNo
+                        ? `Counter ${o.counterNo}`
+                        : '—'}{' '}
+                      · {o.time}
                     </p>
                   </td>
                   <td className="max-w-xs px-4 py-3 text-[13px] text-[#64748B]">
@@ -194,7 +211,11 @@ export default function OrdersList() {
                     LKR {Number(o.total).toLocaleString()}
                   </td>
                   <td className="px-4 py-3">
-                    <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${STATUS_STYLE[o.status] || 'bg-slate-100 text-slate-700'}`}>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${
+                        STATUS_STYLE[o.status] || 'bg-slate-100 text-slate-700'
+                      }`}
+                    >
                       {o.status}
                     </span>
                   </td>

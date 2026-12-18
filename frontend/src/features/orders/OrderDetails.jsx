@@ -4,8 +4,14 @@ import { orderService } from '../../services/orderService';
 import { mockStore } from '../../services/mock/mockStore';
 
 const TIMELINE = [
-  'Pending', 'Confirmed', 'Sent to Kitchen', 'Preparing',
-  'Partially Ready', 'Ready', 'Served', 'Completed',
+  'Pending',
+  'Confirmed',
+  'Sent to Kitchen',
+  'Preparing',
+  'Partially Ready',
+  'Ready',
+  'Served',
+  'Completed',
 ];
 
 export default function OrderDetails() {
@@ -22,15 +28,17 @@ export default function OrderDetails() {
     setOrder(data);
   };
 
-  useEffect(() => { load(); }, [orderId]);
+  useEffect(() => {
+    load();
+  }, [orderId]);
 
   if (!order) {
     return (
-      <div className="p-6">
+      <div className="space-y-4">
         <button onClick={() => navigate('/orders')} className="text-[13px] text-[#2563EB]">
           ← Back to Orders
         </button>
-        <p className="mt-4 text-[14px] text-[#64748B]">Order not found.</p>
+        <p className="text-[14px] text-[#64748B]">Order not found.</p>
       </div>
     );
   }
@@ -71,7 +79,7 @@ export default function OrderDetails() {
   const activeStep = TIMELINE.indexOf(order.status);
 
   return (
-    <div className="space-y-5 p-6 bg-[#F8FAFC] min-h-screen">
+    <div className="space-y-5">
       <button
         onClick={() => navigate('/orders')}
         className="text-[13px] text-[#64748B] hover:text-[#334155]"
@@ -83,10 +91,12 @@ export default function OrderDetails() {
         <div>
           <h1 className="text-[20px] font-semibold text-[#334155]">#{order.id}</h1>
           <p className="mt-1 text-[13px] text-[#64748B]">
-            {order.type} · {order.tableId ? `Table ${order.tableId}` : order.counterNo || 'Takeaway'} · Waiter: {order.waiter} · {order.time}
+            {order.type} ·{' '}
+            {order.tableId ? `Table ${order.tableId}` : order.counterNo || 'Takeaway'} · Waiter:{' '}
+            {order.waiter} · {order.time}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             onClick={markServed}
             disabled={locked || order.status === 'Served'}
@@ -126,9 +136,7 @@ export default function OrderDetails() {
             <span
               key={step}
               className={`rounded-full px-3 py-1 text-[12px] font-medium ${
-                idx <= activeStep
-                  ? 'bg-[#2563EB] text-white'
-                  : 'bg-slate-100 text-[#64748B]'
+                idx <= activeStep ? 'bg-[#2563EB] text-white' : 'bg-slate-100 text-[#64748B]'
               }`}
             >
               {step}
@@ -136,7 +144,9 @@ export default function OrderDetails() {
           ))}
         </div>
         {order.cancelReason && (
-          <p className="mt-3 text-[13px] text-red-600">Cancellation reason: {order.cancelReason}</p>
+          <p className="mt-3 text-[13px] text-red-600">
+            Cancellation reason: {order.cancelReason}
+          </p>
         )}
       </div>
 
@@ -150,13 +160,17 @@ export default function OrderDetails() {
               className="flex items-center justify-between rounded-md border border-[#E2E8F0] p-3"
             >
               <div>
-                <p className="text-[14px] font-medium text-[#334155]">{item.qty}x {item.name}</p>
+                <p className="text-[14px] font-medium text-[#334155]">
+                  {item.qty}x {item.name}
+                </p>
                 <p className="text-[12px] text-[#64748B]">
                   {item.station} {item.note ? `· ${item.note}` : ''}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-[13px] font-semibold">LKR {(item.qty * item.price).toLocaleString()}</p>
+                <p className="text-[13px] font-semibold">
+                  LKR {(item.qty * item.price).toLocaleString()}
+                </p>
                 <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] text-amber-700">
                   {item.status}
                 </span>
@@ -194,7 +208,10 @@ export default function OrderDetails() {
           <div className="max-h-[85vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-[10px] bg-white p-6">
             <h3 className="text-[16px] font-semibold">Add Items to #{order.id}</h3>
             {mockStore.menu.map((m) => (
-              <div key={m.id} className="flex items-center justify-between border-b border-[#E2E8F0] py-2">
+              <div
+                key={m.id}
+                className="flex items-center justify-between border-b border-[#E2E8F0] py-2"
+              >
                 <div>
                   <p className="text-[14px] font-medium">{m.name}</p>
                   <p className="text-[12px] text-[#64748B]">LKR {m.price.toLocaleString()}</p>
@@ -203,14 +220,26 @@ export default function OrderDetails() {
                   type="number"
                   min={0}
                   value={extraItems[m.id] || 0}
-                  onChange={(e) => setExtraItems((p) => ({ ...p, [m.id]: Number(e.target.value) }))}
+                  onChange={(e) =>
+                    setExtraItems((p) => ({ ...p, [m.id]: Number(e.target.value) }))
+                  }
                   className="h-[36px] w-20 rounded-md border border-[#CBD5E1] px-2 text-center text-[13px]"
                 />
               </div>
             ))}
             <div className="flex justify-end gap-2">
-              <button onClick={() => setAddOpen(false)} className="h-[40px] rounded-md border border-[#E2E8F0] px-4 text-[14px]">Cancel</button>
-              <button onClick={handleAddItems} className="h-[40px] rounded-md bg-[#2563EB] px-4 text-[14px] font-medium text-white">Add to Order</button>
+              <button
+                onClick={() => setAddOpen(false)}
+                className="h-[40px] rounded-md border border-[#E2E8F0] px-4 text-[14px]"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleAddItems}
+                className="h-[40px] rounded-md bg-[#2563EB] px-4 text-[14px] font-medium text-white"
+              >
+                Add to Order
+              </button>
             </div>
           </div>
         </div>
@@ -221,7 +250,9 @@ export default function OrderDetails() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
           <div className="w-full max-w-md space-y-4 rounded-[10px] bg-white p-6">
             <h3 className="text-[16px] font-semibold">Cancel Order #{order.id}</h3>
-            <p className="text-[13px] text-[#64748B]">Please provide a reason (required by FR-055).</p>
+            <p className="text-[13px] text-[#64748B]">
+              Please provide a reason (required by FR-055).
+            </p>
             <textarea
               rows={3}
               value={cancelReason}
@@ -230,7 +261,12 @@ export default function OrderDetails() {
               className="w-full rounded-md border border-[#CBD5E1] p-3 text-[14px]"
             />
             <div className="flex justify-end gap-2">
-              <button onClick={() => setCancelOpen(false)} className="h-[40px] rounded-md border border-[#E2E8F0] px-4 text-[14px]">Back</button>
+              <button
+                onClick={() => setCancelOpen(false)}
+                className="h-[40px] rounded-md border border-[#E2E8F0] px-4 text-[14px]"
+              >
+                Back
+              </button>
               <button
                 onClick={handleCancel}
                 disabled={!cancelReason.trim()}

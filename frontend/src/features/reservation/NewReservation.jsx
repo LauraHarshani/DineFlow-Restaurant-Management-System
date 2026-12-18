@@ -44,7 +44,9 @@ export default function NewReservation() {
         if (!active) return;
         setTables(res.availableTables || []);
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [form.date, form.timeSlot, form.guestCount]);
 
   const selectedTable = useMemo(
@@ -88,7 +90,7 @@ export default function NewReservation() {
   };
 
   return (
-    <div className="space-y-4 p-6 bg-[#F8FAFC] min-h-screen">
+    <div className="space-y-4">
       <button
         onClick={() => navigate('/tables/reservations')}
         className="text-[13px] text-[#64748B] hover:text-[#334155]"
@@ -116,7 +118,9 @@ export default function NewReservation() {
                 onChange={(e) => update('customerName', e.target.value)}
                 className="mt-1 h-[42px] w-full rounded-md border border-[#CBD5E1] px-3 text-[14px]"
               />
-              {errors.customerName && <p className="mt-1 text-[12px] text-red-600">{errors.customerName}</p>}
+              {errors.customerName && (
+                <p className="mt-1 text-[12px] text-red-600">{errors.customerName}</p>
+              )}
             </div>
             <div>
               <label className="text-[13px] font-medium">Contact Number</label>
@@ -125,7 +129,9 @@ export default function NewReservation() {
                 onChange={(e) => update('contactNumber', e.target.value)}
                 className="mt-1 h-[42px] w-full rounded-md border border-[#CBD5E1] px-3 text-[14px]"
               />
-              {errors.contactNumber && <p className="mt-1 text-[12px] text-red-600">{errors.contactNumber}</p>}
+              {errors.contactNumber && (
+                <p className="mt-1 text-[12px] text-red-600">{errors.contactNumber}</p>
+              )}
             </div>
             <div>
               <label className="text-[13px] font-medium">Email (Optional)</label>
@@ -158,7 +164,9 @@ export default function NewReservation() {
                 onChange={(e) => update('guestCount', e.target.value)}
                 className="mt-1 h-[42px] w-full rounded-md border border-[#CBD5E1] px-3 text-[14px]"
               />
-              {errors.guestCount && <p className="mt-1 text-[12px] text-red-600">{errors.guestCount}</p>}
+              {errors.guestCount && (
+                <p className="mt-1 text-[12px] text-red-600">{errors.guestCount}</p>
+              )}
             </div>
           </div>
 
@@ -211,8 +219,12 @@ export default function NewReservation() {
                     } ${tooSmall ? 'cursor-not-allowed opacity-50' : ''}`}
                   >
                     <div>
-                      <p className="text-[14px] font-semibold text-[#334155]">{t.id} · {t.seats} Seats</p>
-                      <p className="text-[12px] text-[#64748B]">{t.zone} · {t.seats} Seats</p>
+                      <p className="text-[14px] font-semibold text-[#334155]">
+                        {t.id} · {t.seats} Seats
+                      </p>
+                      <p className="text-[12px] text-[#64748B]">
+                        {t.zone} · {t.seats} Seats
+                      </p>
                     </div>
                     <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-[11px] font-medium text-green-700">
                       Available
@@ -290,7 +302,10 @@ export default function NewReservation() {
             <Row label="Contact" value={form.contactNumber || '—'} />
             <Row label="Date & Slot" value={`${form.date} · ${form.timeSlot}`} highlight />
             <Row label="Party Size" value={`${form.guestCount} Guests`} />
-            <Row label="Assigned Table" value={selectedTable ? `${selectedTable.id} · ${selectedTable.zone}` : 'Not selected'} />
+            <Row
+              label="Assigned Table"
+              value={selectedTable ? `${selectedTable.id} · ${selectedTable.zone}` : 'Not selected'}
+            />
           </div>
         </div>
       </div>

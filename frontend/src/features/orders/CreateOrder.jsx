@@ -37,11 +37,15 @@ export default function CreateOrder() {
     });
   }, [preTableId]);
 
-  const filteredMenu = useMemo(() => menu.filter((m) => {
-    const matchCat = category === 'All' || m.category === category;
-    const matchSearch = !search || m.name.toLowerCase().includes(search.toLowerCase());
-    return matchCat && matchSearch;
-  }), [menu, category, search]);
+  const filteredMenu = useMemo(
+    () =>
+      menu.filter((m) => {
+        const matchCat = category === 'All' || m.category === category;
+        const matchSearch = !search || m.name.toLowerCase().includes(search.toLowerCase());
+        return matchCat && matchSearch;
+      }),
+    [menu, category, search]
+  );
 
   const totals = useMemo(() => {
     const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -111,16 +115,13 @@ export default function CreateOrder() {
   };
 
   return (
-    <div className="space-y-4 p-6 bg-[#F8FAFC] min-h-screen">
-      <div>
-        <button
-          onClick={() => navigate('/orders')}
-          className="text-[13px] text-[#64748B] hover:text-[#334155]"
-        >
-          ← Back to Order List
-        </button>
-        <h1 className="mt-1 text-[20px] font-semibold text-[#334155]">Create Order</h1>
-      </div>
+    <div className="space-y-4">
+      <button
+        onClick={() => navigate('/orders')}
+        className="text-[13px] text-[#64748B] hover:text-[#334155]"
+      >
+        ← Back to Order List
+      </button>
 
       <form onSubmit={handleSendToKitchen} className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -170,7 +171,9 @@ export default function CreateOrder() {
                   onChange={(e) => setWaiter(e.target.value)}
                   className="mt-1 h-[42px] w-full rounded-md border border-[#CBD5E1] bg-white px-3 text-[14px]"
                 >
-                  {WAITERS.map((w) => <option key={w}>{w}</option>)}
+                  {WAITERS.map((w) => (
+                    <option key={w}>{w}</option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -222,9 +225,21 @@ export default function CreateOrder() {
                     </div>
                     {inCart ? (
                       <div className="flex items-center gap-1.5 rounded-md border border-[#2563EB] px-2 py-1">
-                        <button type="button" onClick={() => changeQty(item.id, -1)} className="px-1 text-[#2563EB]">−</button>
+                        <button
+                          type="button"
+                          onClick={() => changeQty(item.id, -1)}
+                          className="px-1 text-[#2563EB]"
+                        >
+                          −
+                        </button>
                         <span className="text-[13px] font-semibold">{inCart.qty}</span>
-                        <button type="button" onClick={() => changeQty(item.id, 1)} className="px-1 text-[#2563EB]">+</button>
+                        <button
+                          type="button"
+                          onClick={() => changeQty(item.id, 1)}
+                          className="px-1 text-[#2563EB]"
+                        >
+                          +
+                        </button>
                       </div>
                     ) : (
                       <button
@@ -264,12 +279,26 @@ export default function CreateOrder() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-[13px] font-semibold text-[#334155]">{item.name}</p>
-                    <p className="text-[12px] text-[#64748B]">LKR {item.price.toLocaleString()} each</p>
+                    <p className="text-[12px] text-[#64748B]">
+                      LKR {item.price.toLocaleString()} each
+                    </p>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <button type="button" onClick={() => changeQty(item.id, -1)} className="h-6 w-6 rounded border border-[#E2E8F0]">−</button>
+                    <button
+                      type="button"
+                      onClick={() => changeQty(item.id, -1)}
+                      className="h-6 w-6 rounded border border-[#E2E8F0]"
+                    >
+                      −
+                    </button>
                     <span className="text-[13px] font-semibold">{item.qty}</span>
-                    <button type="button" onClick={() => changeQty(item.id, 1)} className="h-6 w-6 rounded border border-[#E2E8F0]">+</button>
+                    <button
+                      type="button"
+                      onClick={() => changeQty(item.id, 1)}
+                      className="h-6 w-6 rounded border border-[#E2E8F0]"
+                    >
+                      +
+                    </button>
                   </div>
                 </div>
               </div>
@@ -280,7 +309,9 @@ export default function CreateOrder() {
           </div>
 
           <div>
-            <label className="text-[13px] font-medium text-[#334155]">Kitchen Special Instructions</label>
+            <label className="text-[13px] font-medium text-[#334155]">
+              Kitchen Special Instructions
+            </label>
             <textarea
               rows={2}
               value={instructions}

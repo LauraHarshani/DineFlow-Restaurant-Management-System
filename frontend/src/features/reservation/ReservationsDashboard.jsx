@@ -24,14 +24,19 @@ export default function ReservationsDashboard() {
     setReservations(data);
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+  }, []);
 
-  const stats = useMemo(() => ({
-    total: reservations.length,
-    pending: reservations.filter((r) => r.status === 'Pending').length,
-    checkedIn: reservations.filter((r) => r.status === 'Checked-in').length,
-    noShow: reservations.filter((r) => ['No-show', 'Cancelled'].includes(r.status)).length,
-  }), [reservations]);
+  const stats = useMemo(
+    () => ({
+      total: reservations.length,
+      pending: reservations.filter((r) => r.status === 'Pending').length,
+      checkedIn: reservations.filter((r) => r.status === 'Checked-in').length,
+      noShow: reservations.filter((r) => ['No-show', 'Cancelled'].includes(r.status)).length,
+    }),
+    [reservations]
+  );
 
   const filtered = useMemo(() => {
     return reservations.filter((r) => {
@@ -49,38 +54,38 @@ export default function ReservationsDashboard() {
   };
 
   return (
-    <div className="space-y-6 p-6 bg-[#F8FAFC] min-h-screen">
+    <div className="space-y-6">
+      {/* Tabs + New Reservation (Duplicate Breadcrumb ඉවත් කර ඇත) */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-[12px] text-[#64748B]">DineFlow &gt; Admin &gt; Tables &amp; Reservations</p>
-          <h1 className="text-[20px] font-semibold text-[#334155]">Tables &amp; Reservations</h1>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white p-1">
-            <button
-              onClick={() => navigate('/tables')}
-              className="rounded-md px-4 py-2 text-[14px] font-medium text-[#334155] hover:bg-slate-50"
-            >
-              Table Overview
-            </button>
-            <button className="rounded-md bg-[#2563EB] px-4 py-2 text-[14px] font-medium text-white">
-              Reservations
-            </button>
-          </div>
+        <div className="flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white p-1">
           <button
-            onClick={() => navigate('/tables/reservations/new')}
-            className="h-[40px] rounded-md bg-[#2563EB] px-4 text-[14px] font-medium text-white"
+            onClick={() => navigate('/tables')}
+            className="rounded-md px-4 py-2 text-[14px] font-medium text-[#334155] hover:bg-slate-50"
           >
-            + New Reservation
+            Table Overview
+          </button>
+          <button className="rounded-md bg-[#2563EB] px-4 py-2 text-[14px] font-medium text-white">
+            Reservations
           </button>
         </div>
+        <button
+          onClick={() => navigate('/tables/reservations/new')}
+          className="h-[40px] rounded-md bg-[#2563EB] px-4 text-[14px] font-medium text-white"
+        >
+          + New Reservation
+        </button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Kpi title="Today's Bookings" value={stats.total} sub="74 total expected guests" tone="blue" />
         <Kpi title="Pending Approval" value={stats.pending} sub="Awaiting staff confirmation" tone="amber" />
         <Kpi title="Checked-in" value={stats.checkedIn} sub="Seated at assigned tables" tone="green" />
-        <Kpi title="No-Show / Cancelled" value={stats.noShow} sub="Tables released automatically" tone="red" />
+        <Kpi
+          title="No-Show / Cancelled"
+          value={stats.noShow}
+          sub="Tables released automatically"
+          tone="red"
+        />
       </div>
 
       <div className="space-y-4 rounded-[10px] border border-[#E2E8F0] bg-white p-5">
@@ -89,7 +94,9 @@ export default function ReservationsDashboard() {
             <button
               onClick={() => setTab('upcoming')}
               className={`pb-2 text-[14px] font-medium ${
-                tab === 'upcoming' ? 'border-b-2 border-[#2563EB] text-[#2563EB]' : 'text-[#64748B]'
+                tab === 'upcoming'
+                  ? 'border-b-2 border-[#2563EB] text-[#2563EB]'
+                  : 'text-[#64748B]'
               }`}
             >
               Upcoming &amp; Today
@@ -97,7 +104,9 @@ export default function ReservationsDashboard() {
             <button
               onClick={() => setTab('history')}
               className={`pb-2 text-[14px] font-medium ${
-                tab === 'history' ? 'border-b-2 border-[#2563EB] text-[#2563EB]' : 'text-[#64748B]'
+                tab === 'history'
+                  ? 'border-b-2 border-[#2563EB] text-[#2563EB]'
+                  : 'text-[#64748B]'
               }`}
             >
               Reservation History
@@ -108,7 +117,16 @@ export default function ReservationsDashboard() {
             onChange={(e) => setStatusFilter(e.target.value)}
             className="h-[38px] rounded-md border border-[#CBD5E1] bg-white px-3 text-[13px]"
           >
-            {['All Statuses', 'Pending', 'Confirmed', 'Checked-in', 'Cancelled', 'Rejected', 'No-show', 'Completed'].map((s) => (
+            {[
+              'All Statuses',
+              'Pending',
+              'Confirmed',
+              'Checked-in',
+              'Cancelled',
+              'Rejected',
+              'No-show',
+              'Completed',
+            ].map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
@@ -135,11 +153,17 @@ export default function ReservationsDashboard() {
                     <p className="font-medium text-[#334155]">{r.customerName}</p>
                     <p className="text-[12px] text-[#64748B]">{r.contactNumber}</p>
                   </td>
-                  <td className="px-4 py-3">{r.date} · {r.time}</td>
+                  <td className="px-4 py-3">
+                    {r.date} · {r.time}
+                  </td>
                   <td className="px-4 py-3">{r.guests} Guests</td>
                   <td className="px-4 py-3">{r.tableId}</td>
                   <td className="px-4 py-3">
-                    <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${BADGE[r.status]}`}>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${
+                        BADGE[r.status]
+                      }`}
+                    >
                       {r.status}
                     </span>
                   </td>
@@ -176,11 +200,36 @@ export default function ReservationsDashboard() {
             </p>
             <p className="text-[13px] text-[#334155]">Contact: {selected.contactNumber}</p>
             <div className="flex flex-wrap gap-2 border-t border-[#E2E8F0] pt-3">
-              <button onClick={() => updateStatus(selected.id, 'Confirmed')} className="rounded-md bg-[#2563EB] px-3 py-2 text-[13px] font-medium text-white">Confirm</button>
-              <button onClick={() => updateStatus(selected.id, 'Checked-in')} className="rounded-md bg-green-600 px-3 py-2 text-[13px] font-medium text-white">Check-in</button>
-              <button onClick={() => updateStatus(selected.id, 'Rejected')} className="rounded-md bg-red-600 px-3 py-2 text-[13px] font-medium text-white">Reject</button>
-              <button onClick={() => updateStatus(selected.id, 'No-show')} className="rounded-md bg-slate-600 px-3 py-2 text-[13px] font-medium text-white">No-show</button>
-              <button onClick={() => setSelected(null)} className="ml-auto rounded-md border border-[#E2E8F0] px-3 py-2 text-[13px] font-medium">Close</button>
+              <button
+                onClick={() => updateStatus(selected.id, 'Confirmed')}
+                className="rounded-md bg-[#2563EB] px-3 py-2 text-[13px] font-medium text-white"
+              >
+                Confirm
+              </button>
+              <button
+                onClick={() => updateStatus(selected.id, 'Checked-in')}
+                className="rounded-md bg-green-600 px-3 py-2 text-[13px] font-medium text-white"
+              >
+                Check-in
+              </button>
+              <button
+                onClick={() => updateStatus(selected.id, 'Rejected')}
+                className="rounded-md bg-red-600 px-3 py-2 text-[13px] font-medium text-white"
+              >
+                Reject
+              </button>
+              <button
+                onClick={() => updateStatus(selected.id, 'No-show')}
+                className="rounded-md bg-slate-600 px-3 py-2 text-[13px] font-medium text-white"
+              >
+                No-show
+              </button>
+              <button
+                onClick={() => setSelected(null)}
+                className="ml-auto rounded-md border border-[#E2E8F0] px-3 py-2 text-[13px] font-medium"
+              >
+                Close
+              </button>
             </div>
           </div>
         </div>
@@ -203,7 +252,9 @@ function Kpi({ title, value, sub, tone }) {
         <p className="mt-1 text-[24px] font-semibold text-[#334155]">{value}</p>
         <p className="mt-1 text-[12px] text-[#64748B]">{sub}</p>
       </div>
-      <div className={`flex h-9 w-9 items-center justify-center rounded-lg text-[14px] ${styles}`}>●</div>
+      <div className={`flex h-9 w-9 items-center justify-center rounded-lg text-[14px] ${styles}`}>
+        ●
+      </div>
     </div>
   );
 }

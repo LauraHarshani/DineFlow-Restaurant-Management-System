@@ -37,7 +37,10 @@ export default function FoodPreparationStatus() {
 
   const withDerivedDelay = useMemo(() => {
     return queue.map((item) => {
-      const mins = Math.max(0, Math.floor((Date.now() - new Date(item.createdAt).getTime()) / 60000));
+      const mins = Math.max(
+        0,
+        Math.floor((Date.now() - new Date(item.createdAt).getTime()) / 60000)
+      );
       const isDelayed = mins > 15 && item.status !== 'Ready';
       return {
         ...item,
@@ -47,25 +50,31 @@ export default function FoodPreparationStatus() {
     });
   }, [queue]);
 
-  const filtered = useMemo(() => withDerivedDelay.filter((item) => {
-    const matchStation = station === 'All Stations' || item.station === station;
-    const matchStatus = statusFilter === 'All Prep Statuses' || item.displayStatus === statusFilter;
-    return matchStation && matchStatus;
-  }), [withDerivedDelay, station, statusFilter]);
+  const filtered = useMemo(
+    () =>
+      withDerivedDelay.filter((item) => {
+        const matchStation = station === 'All Stations' || item.station === station;
+        const matchStatus =
+          statusFilter === 'All Prep Statuses' || item.displayStatus === statusFilter;
+        return matchStation && matchStatus;
+      }),
+    [withDerivedDelay, station, statusFilter]
+  );
 
-  const stats = useMemo(() => ({
-    queued: withDerivedDelay.filter((i) => i.displayStatus === 'Queued').length,
-    cooking: withDerivedDelay.filter((i) => i.displayStatus === 'Cooking').length,
-    ready: withDerivedDelay.filter((i) => i.displayStatus === 'Ready').length,
-    delayed: withDerivedDelay.filter((i) => i.displayStatus === 'Delayed').length,
-  }), [withDerivedDelay]);
+  const stats = useMemo(
+    () => ({
+      queued: withDerivedDelay.filter((i) => i.displayStatus === 'Queued').length,
+      cooking: withDerivedDelay.filter((i) => i.displayStatus === 'Cooking').length,
+      ready: withDerivedDelay.filter((i) => i.displayStatus === 'Ready').length,
+      delayed: withDerivedDelay.filter((i) => i.displayStatus === 'Delayed').length,
+    }),
+    [withDerivedDelay]
+  );
 
   const updateRow = async (id, currentStatus) => {
     const next =
       currentStatus === 'Queued' || currentStatus === 'Delayed'
         ? 'Cooking'
-        : currentStatus === 'Cooking'
-        ? 'Ready'
         : 'Ready';
     await kitchenService.updateItemStatus(id, next);
     await load();
@@ -78,14 +87,8 @@ export default function FoodPreparationStatus() {
   };
 
   return (
-    <div className="space-y-6 p-6 bg-[#F8FAFC] min-h-screen">
-      {/* Header */}
-      <div>
-        <p className="text-[12px] text-[#64748B]">DineFlow &gt; Kitchen (KDS) &gt; Food Preparation Status</p>
-        <h1 className="text-[20px] font-semibold text-[#334155]">Food Preparation Status</h1>
-      </div>
-
-      {/* Station Pills + Controls */}
+    <div className="space-y-6">
+      {/* Station Pills + Controls (Duplicate Breadcrumb & Heading ඉවත් කර ඇත) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {STATIONS.map((st) => (
@@ -93,7 +96,9 @@ export default function FoodPreparationStatus() {
               key={st}
               onClick={() => setStation(st)}
               className={`rounded-full px-4 py-1.5 text-[13px] font-medium ${
-                station === st ? 'bg-[#2563EB] text-white' : 'bg-white border border-[#E2E8F0] text-[#64748B]'
+                station === st
+                  ? 'bg-[#2563EB] text-white'
+                  : 'border border-[#E2E8F0] bg-white text-[#64748B]'
               }`}
             >
               {st}
@@ -130,7 +135,9 @@ export default function FoodPreparationStatus() {
       {/* Queue Table */}
       <div className="space-y-4 rounded-[10px] border border-[#E2E8F0] bg-white p-5">
         <div>
-          <h2 className="text-[16px] font-semibold text-[#334155]">Live Dish Preparation Queue</h2>
+          <h2 className="text-[16px] font-semibold text-[#334155]">
+            Live Dish Preparation Queue
+          </h2>
           <p className="text-[12px] text-[#64748B]">
             Track and update individual dish preparation statuses across kitchen stations
           </p>
@@ -163,7 +170,11 @@ export default function FoodPreparationStatus() {
                   <td className="px-4 py-3 text-[#64748B]">{row.chef}</td>
                   <td className="px-4 py-3 text-[#64748B]">{row.elapsedMins}m</td>
                   <td className="px-4 py-3">
-                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${STATUS_BADGE[row.displayStatus]}`}>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                        STATUS_BADGE[row.displayStatus]
+                      }`}
+                    >
                       {row.displayStatus}
                     </span>
                   </td>
