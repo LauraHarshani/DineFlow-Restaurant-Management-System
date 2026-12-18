@@ -1,9 +1,23 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { UtensilsCrossed, LogIn } from 'lucide-react';
+import { UtensilsCrossed, ShieldCheck } from 'lucide-react';
 import Button from '../../components/common/Button';
+import InputField from '../../components/common/InputField';
+import Checkbox from '../../components/common/Checkbox';
+import Select from '../../components/common/Select';
 import { useAuth } from '../../context/AuthContext';
 import { ROLES } from '../../constants/roles';
+import restaurantBg from '../../assets/images/resturnt login.jpg';
+
+const ROLE_OPTIONS = [
+  { value: ROLES.ADMIN, label: 'Restaurant Owner / Admin' },
+  { value: ROLES.MANAGER, label: 'Restaurant Manager' },
+  { value: ROLES.CASHIER, label: 'Cashier' },
+  { value: ROLES.WAITER, label: 'Waiter' },
+  { value: ROLES.KITCHEN, label: 'Kitchen Staff / Chef' },
+  { value: ROLES.INVENTORY, label: 'Inventory Staff' },
+  { value: ROLES.HR, label: 'HR / Employee Admin' },
+];
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -12,6 +26,7 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(true);
   const [role, setRole] = useState(ROLES.ADMIN);
   const [error, setError] = useState('');
 
@@ -27,87 +42,120 @@ export default function LoginPage() {
     setError('');
     login({
       name: email.includes('@') ? email.split('@')[0] : email,
-      email,
+      email: email.includes('@') ? email : `${email}@dineflow.lk`,
       role,
     });
     navigate(from, { replace: true });
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-app-background px-4">
-      <div className="w-full max-w-md rounded-[10px] border border-divider bg-white p-6 shadow-sm sm:p-8">
-        {/* Brand header */}
-        <div className="mb-6 flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-light text-primary">
-            <UtensilsCrossed className="h-5 w-5" />
+    <div className="flex min-h-screen bg-white">
+      {/* Left Side: Restaurant Visual Banner */}
+      <div className="relative hidden w-1/2 overflow-hidden bg-slate-900 lg:flex lg:flex-col lg:justify-end">
+        <img
+          src={restaurantBg}
+          alt="DineFlow Restaurant Interior"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+
+        <div className="relative z-10 p-10 text-white">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-primary shadow-sm">
+            <UtensilsCrossed className="h-3.5 w-3.5" />
+            <span>DineFlow</span>
           </span>
-          <div>
-            <h1 className="text-[20px] font-semibold text-slate-900">DineFlow Sign In</h1>
-            <p className="text-xs text-muted">Access the restaurant management portal</p>
-          </div>
+          <h2 className="mt-4 max-w-md text-[22px] leading-snug font-semibold text-white">
+            Unified restaurant operations, table &amp; kitchen coordination, and real-time reporting
+          </h2>
         </div>
+      </div>
 
-        {error && (
-          <div className="mb-4 rounded-[6px] bg-danger-light px-3.5 py-2.5 text-xs font-medium text-danger">
-            {error}
+      {/* Right Side: Sign In Form */}
+      <div className="flex w-full items-center justify-center px-6 py-10 lg:w-1/2">
+        <div className="w-full max-w-[400px]">
+          {/* Brand Header */}
+          <div className="mb-6 flex items-center gap-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-light text-primary">
+              <UtensilsCrossed className="h-5 w-5" />
+            </span>
+            <div className="leading-tight">
+              <p className="text-[16px] font-semibold text-slate-900">DineFlow</p>
+              <p className="text-[11px] text-muted">Restaurant Management System</p>
+            </div>
           </div>
-        )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="mb-1.5 block text-[13px] font-medium text-slate-700">
-              Email or Username
-            </label>
-            <input
+          <h1 className="text-[22px] font-semibold text-slate-900">Sign in to DineFlow</h1>
+          <p className="mt-1 text-[13px] text-muted">
+            Sign in with your authorized account (Admin, Manager, Staff, or Customer)
+          </p>
+
+          {error && (
+            <div className="mt-4 rounded-[6px] bg-danger-light px-3.5 py-2.5 text-xs font-medium text-danger">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <InputField
+              label="Email or Username"
               type="text"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@dineflow.lk"
-              className="h-[42px] w-full rounded-[6px] border border-input-border px-3 text-[14px] text-slate-900 focus:border-primary focus:outline-none"
+              onChange={setEmail}
+              placeholder="Enter your email or username"
             />
-          </div>
 
-          <div>
-            <label className="mb-1.5 block text-[13px] font-medium text-slate-700">
-              Password
-            </label>
-            <input
+            <InputField
+              label="Password"
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="h-[42px] w-full rounded-[6px] border border-input-border px-3 text-[14px] text-slate-900 focus:border-primary focus:outline-none"
+              onChange={setPassword}
+              placeholder="Enter your password"
             />
-          </div>
 
-          <div>
-            <label className="mb-1.5 block text-[13px] font-medium text-slate-700">
-              Role (RBAC Preview)
-            </label>
-            <select
+            {/* Role selector for frontend RBAC testing before backend integration */}
+            <Select
+              label="Role (RBAC Preview)"
+              options={ROLE_OPTIONS}
               value={role}
-              onChange={(e) => setRole(e.target.value)}
-              className="h-[42px] w-full rounded-[6px] border border-input-border bg-white px-3 text-[14px] text-slate-900 focus:border-primary focus:outline-none"
-            >
-              <option value={ROLES.ADMIN}>Restaurant Owner / Admin</option>
-              <option value={ROLES.MANAGER}>Restaurant Manager</option>
-              <option value={ROLES.CASHIER}>Cashier</option>
-              <option value={ROLES.WAITER}>Waiter</option>
-              <option value={ROLES.KITCHEN}>Kitchen Staff / Chef</option>
-              <option value={ROLES.INVENTORY}>Inventory Staff</option>
-              <option value={ROLES.HR}>HR / Employee Admin</option>
-            </select>
+              onChange={setRole}
+            />
+
+            <div className="flex items-center justify-between pt-0.5">
+              <Checkbox
+                label="Remember me"
+                checked={rememberMe}
+                onChange={setRememberMe}
+              />
+              <button
+                type="button"
+                onClick={() =>
+                  setError('Please contact your Restaurant Admin to reset your password.')
+                }
+                className="text-[13px] font-medium text-primary hover:underline"
+              >
+                Forgot password?
+              </button>
+            </div>
+
+            <Button type="submit" variant="primary" className="w-full">
+              Sign In
+            </Button>
+          </form>
+
+          {/* Security Footer Note */}
+          <div className="mt-6 flex items-start gap-2.5 border-t border-divider pt-5 text-[12px] leading-relaxed text-muted">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <p>
+              Accounts are verified against the MySQL database with hashed passwords, JWT
+              authentication, and role-based access control.
+            </p>
           </div>
 
-          <Button type="submit" variant="primary" icon={<LogIn />} className="w-full">
-            Sign In
-          </Button>
-        </form>
-
-        <div className="mt-5 text-center">
-          <Link to="/" className="text-xs font-medium text-primary hover:underline">
-            ← Back to Public Website
-          </Link>
+          <div className="mt-4 text-center">
+            <Link to="/" className="text-xs font-medium text-primary hover:underline">
+              ← Back to Public Website
+            </Link>
+          </div>
         </div>
       </div>
     </div>

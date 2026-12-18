@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutGrid,
@@ -18,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import Button from '../../components/common/Button';
+import LogoutConfirmModal from '../../features/authentication/LogoutConfirmModal';
 import { useAuth } from '../../context/AuthContext';
 import { ALL_STAFF_ROLES, ROLES } from '../../constants/roles';
 
@@ -100,6 +102,7 @@ const sidebarItems = [
 export default function AdminSidebar({ mobileOpen = false, onClose }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false);
 
   // Filter sidebar links according to the authenticated user's role
   const currentRole = user?.role;
@@ -117,7 +120,8 @@ export default function AdminSidebar({ mobileOpen = false, onClose }) {
     .slice(0, 2)
     .toUpperCase();
 
-  const handleLogout = () => {
+  const handleConfirmLogout = () => {
+    setLogoutModalOpen(false);
     logout();
     if (onClose) onClose();
     navigate('/login', { replace: true });
@@ -183,7 +187,7 @@ export default function AdminSidebar({ mobileOpen = false, onClose }) {
         <Button
           variant="secondary"
           icon={<LogOut />}
-          onClick={handleLogout}
+          onClick={() => setLogoutModalOpen(true)}
           className="w-full"
         >
           Logout
@@ -194,13 +198,23 @@ export default function AdminSidebar({ mobileOpen = false, onClose }) {
 
   return (
     <>
-      <div className="hidden lg:block">{sidebarContent}</div>
+      <div className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:self-start lg:shrink-0">
+        {sidebarContent}
+      </div>
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div className="fixed inset-0 bg-slate-900/40" onClick={onClose} />
           <div className="relative z-10 flex h-full">{sidebarContent}</div>
         </div>
       )}
+
+      {/* Logout confirmation modal */}
+      <LogoutConfirmModal
+        isOpen={logoutModalOpen}
+        onClose={() => setLogoutModalOpen(false)}
+        onConfirm={handleConfirmLogout}
+        user={user}
+      />
     </>
   );
 }

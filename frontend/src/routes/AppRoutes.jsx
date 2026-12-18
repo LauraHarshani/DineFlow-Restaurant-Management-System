@@ -1,11 +1,55 @@
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from '../context/AuthContext';
 import ProtectedRoute from './ProtectedRoute';
 import PublicLayout from '../layouts/MainLayout/PublicLayout';
 import AdminLayout from '../layouts/MainLayout/AdminLayout';
+
 import LoginPage from '../features/authentication/LoginPage';
+import UserProfilePage from '../features/authentication/UserProfilePage';
+import DashboardPage from '../features/dashboard/DashboardPage';
+
+import EmployeeManagementPage from '../features/user-management/EmployeeManagementPage';
+import AddEmployeePage from '../features/user-management/AddEmployeePage';
+import EmployeeProfilePage from '../features/user-management/EmployeeProfilePage';
+import EditEmployeePage from '../features/user-management/EditEmployeePage';
+
+import AttendanceManagementPage from '../features/attendance/AttendanceManagementPage';
+import RecordAttendancePage from '../features/attendance/RecordAttendancePage';
+import EditAttendancePage from '../features/attendance/EditAttendancePage';
+import StaffAttendanceProfilePage from '../features/attendance/StaffAttendanceProfilePage';
+
+import SalesReportsPage from '../features/reports/SalesReportsPage';
+
+// Billing
 import BillingLayoutPage from '../features/billing/BillingLayoutPage';
+import BillingPaymentsPage from '../features/billing/pages/BillingPaymentsPage';
+import PaymentEntryPage from '../features/billing/pages/PaymentEntryPage';
+import PaymentResultPage from '../features/billing/pages/PaymentResultPage';
+import SplitBillingPage from '../features/billing/pages/SplitBillingPage';
+import InvoicesReceiptsPage from '../features/billing/pages/InvoicesReceiptsPage';
+import InvoiceDetailsPage from '../features/billing/pages/InvoiceDetailsPage';
+import RefundsManagementPage from '../features/billing/pages/RefundsManagementPage';
+
+// Inventory
 import InventoryLayoutPage from '../features/inventory/InventoryLayoutPage';
+import InventoryManagementPage from '../features/inventory/pages/InventoryManagementPage';
+import InventoryItemDetailsPage from '../features/inventory/pages/InventoryItemDetailsPage';
+import StockAdjustmentsHistoryPage from '../features/inventory/pages/StockAdjustmentsHistoryPage';
+import DamagedWastedStockPage from '../features/inventory/pages/DamagedWastedStockPage';
+import ExpiryManagementPage from '../features/inventory/pages/ExpiryManagementPage';
+
+// Suppliers
+import SupplierManagementPage from '../features/suppliers/pages/SupplierManagementPage';
+
+// Purchase Orders
+import PurchaseOrdersPage from '../features/purchase-orders/pages/PurchaseOrdersPage';
+import CreatePurchaseOrderPage from '../features/purchase-orders/pages/CreatePurchaseOrderPage';
+import PurchaseOrderDetailsPage from '../features/purchase-orders/pages/PurchaseOrderDetailsPage';
+
+// Stock Receiving
+import StockReceivingPage from '../features/stock-receiving/pages/StockReceivingPage';
+
 import { ALL_STAFF_ROLES, ROLES } from '../constants/roles';
 
 function PlaceholderPage({ title, description }) {
@@ -59,40 +103,20 @@ export default function AppRoutes() {
             />
           </Route>
 
-          {/* Authentication Route */}
+          {/* Authentication */}
           <Route path="/login" element={<LoginPage />} />
 
-          {/* Protected Admin & Staff Portal Routes with RBAC */}
+          {/* Protected Admin & Staff Portal */}
           <Route element={<ProtectedRoute allowedRoles={ALL_STAFF_ROLES} />}>
             <Route element={<AdminLayout />}>
-              {/* Accessible to all authenticated staff roles */}
-              <Route
-                path="/dashboard"
-                element={
-                  <PlaceholderPage
-                    title="Admin & Manager Dashboard"
-                    description="Sprint 2 KPI cards, charts, and summaries will appear here."
-                  />
-                }
-              />
-              <Route
-                path="/attendance"
-                element={
-                  <PlaceholderPage
-                    title="Attendance & Leave"
-                    description="Sprint 2 attendance tracking and leave approvals."
-                  />
-                }
-              />
-              <Route
-                path="/profile"
-                element={
-                  <PlaceholderPage
-                    title="My Profile"
-                    description="Update personal details and change password (FR-006 & FR-007)."
-                  />
-                }
-              />
+              {/* All authenticated staff */}
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/attendance" element={<AttendanceManagementPage />} />
+              <Route path="/attendance/record" element={<RecordAttendancePage />} />
+              <Route path="/attendance/:id/edit" element={<EditAttendancePage />} />
+              <Route path="/attendance/staff/:id" element={<StaffAttendanceProfilePage />} />
+              <Route path="/profile" element={<UserProfilePage />} />
+
               <Route
                 path="/notifications"
                 element={
@@ -152,16 +176,82 @@ export default function AppRoutes() {
                     <PlaceholderPage title="Customers" description="Customer directory and history." />
                   }
                 />
-                <Route path="/billing" element={<BillingLayoutPage />} />
+
+                <Route path="/billing" element={<BillingLayoutPage />}>
+                  <Route index element={<BillingPaymentsPage />} />
+                  <Route path="payment/:orderId" element={<PaymentEntryPage />} />
+                  <Route
+                    path="payment-result/:orderId/:transactionId"
+                    element={<PaymentResultPage />}
+                  />
+                  <Route path="invoices" element={<InvoicesReceiptsPage />} />
+                  <Route path="invoices/:orderId" element={<InvoiceDetailsPage />} />
+                  <Route path="split" element={<SplitBillingPage />} />
+                  <Route path="split/:orderId" element={<SplitBillingPage />} />
+                  <Route
+                      path="refunds"
+                      element={<RefundsManagementPage />}
+                    />
+                </Route>
               </Route>
 
-              {/* Inventory & Suppliers */}
+              {/* Inventory, Suppliers, Purchase Orders & Stock Receiving */}
               <Route
                 element={
-                  <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.INVENTORY]} />
+                  <ProtectedRoute
+                    allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.INVENTORY]}
+                  />
                 }
               >
-                <Route path="/inventory" element={<InventoryLayoutPage />} />
+                <Route path="/inventory" element={<InventoryLayoutPage />}>
+                  <Route index element={<InventoryManagementPage />} />
+
+                  <Route
+                    path="adjustments"
+                    element={<StockAdjustmentsHistoryPage />}
+                  />
+                  <Route
+                    path="history"
+                    element={<StockAdjustmentsHistoryPage />}
+                  />
+
+                  <Route
+                    path="damaged-wasted"
+                    element={<DamagedWastedStockPage />}
+                  />
+                  <Route
+                    path="expiry"
+                    element={<ExpiryManagementPage />}
+                  />
+
+                  <Route
+                    path="suppliers"
+                    element={<SupplierManagementPage />}
+                  />
+
+                  <Route
+                    path="purchase-orders"
+                    element={<PurchaseOrdersPage />}
+                  />
+                  <Route
+                    path="purchase-orders/new"
+                    element={<CreatePurchaseOrderPage />}
+                  />
+                  <Route
+                    path="purchase-orders/:orderId"
+                    element={<PurchaseOrderDetailsPage />}
+                  />
+
+                  <Route
+                    path="receiving"
+                    element={<StockReceivingPage />}
+                  />
+
+                  <Route
+                    path=":itemId"
+                    element={<InventoryItemDetailsPage />}
+                  />
+                </Route>
               </Route>
 
               {/* Employees */}
@@ -170,15 +260,10 @@ export default function AppRoutes() {
                   <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.HR]} />
                 }
               >
-                <Route
-                  path="/employees"
-                  element={
-                    <PlaceholderPage
-                      title="Employees"
-                      description="Sprint 2 employee management module."
-                    />
-                  }
-                />
+                <Route path="/employees" element={<EmployeeManagementPage />} />
+                <Route path="/employees/new" element={<AddEmployeePage />} />
+                <Route path="/employees/:id" element={<EmployeeProfilePage />} />
+                <Route path="/employees/:id/edit" element={<EditEmployeePage />} />
               </Route>
 
               {/* Admin & Manager Only */}
@@ -201,28 +286,12 @@ export default function AppRoutes() {
                     />
                   }
                 />
-                <Route
-                  path="/reports"
-                  element={
-                    <PlaceholderPage
-                      title="Sales & Financial Reports"
-                      description="Sprint 2 financial analytics and exports."
-                    />
-                  }
-                />
+                <Route path="/reports" element={<SalesReportsPage />} />
               </Route>
 
               {/* Admin Only */}
               <Route element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}>
-                <Route
-                  path="/settings"
-                  element={
-                    <PlaceholderPage
-                      title="System Settings"
-                      description="Restaurant and system configurations."
-                    />
-                  }
-                />
+                <Route path="/settings" element={<UserProfilePage />} />
               </Route>
             </Route>
           </Route>
