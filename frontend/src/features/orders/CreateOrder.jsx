@@ -116,12 +116,16 @@ export default function CreateOrder() {
 
   return (
     <div className="space-y-4">
-      <button
-        onClick={() => navigate('/orders')}
-        className="text-[13px] text-[#64748B] hover:text-[#334155]"
-      >
-        ← Back to Order List
-      </button>
+      {/* Back button + Page Title */}
+      <div className="space-y-1">
+        <button
+          onClick={() => navigate('/orders')}
+          className="text-[13px] text-[#64748B] hover:text-[#334155]"
+        >
+          ← Back to Order List
+        </button>
+        <h1 className="text-[20px] font-semibold text-[#334155]">Create Order</h1>
+      </div>
 
       <form onSubmit={handleSendToKitchen} className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">

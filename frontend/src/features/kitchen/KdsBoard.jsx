@@ -50,8 +50,11 @@ export default function KdsBoard() {
 
   return (
     <div className="space-y-6" data-tick={tick}>
-      {/* Top Action (Breadcrumb Navbar එකේ තියෙන නිසා duplicate heading ඉවත් කර ඇත) */}
-      <div className="flex flex-wrap items-center justify-end gap-3">
+      {/* Page Title + Preparation Status Button (පොඩි breadcrumb line එක ඉවත් කර ඇත) */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-[20px] font-semibold text-[#334155]">
+          Kitchen Display System (KDS)
+        </h1>
         <button
           onClick={() => navigate('/kitchen/preparation-status')}
           className="h-[40px] rounded-md border border-[#E2E8F0] bg-white px-4 text-[13px] font-medium text-[#334155] hover:bg-slate-50"

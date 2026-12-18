@@ -44,12 +44,15 @@ export default function AddTable() {
 
   return (
     <div className="space-y-4">
-      <button
-        onClick={() => navigate('/tables')}
-        className="text-[13px] text-[#64748B] hover:text-[#334155]"
-      >
-        ← Back to Table Overview
-      </button>
+      <div className="space-y-1">
+        <button
+          onClick={() => navigate('/tables')}
+          className="text-[13px] text-[#64748B] hover:text-[#334155]"
+        >
+          ← Back to Table Overview
+        </button>
+        <h1 className="text-[20px] font-semibold text-[#334155]">Add Table</h1>
+      </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <form

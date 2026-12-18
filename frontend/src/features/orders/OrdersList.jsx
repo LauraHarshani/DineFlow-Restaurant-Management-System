@@ -74,8 +74,9 @@ export default function OrdersList() {
 
   return (
     <div className="space-y-6">
-      {/* Top Action Only (Breadcrumb Navbar එකේ තියෙන නිසා මෙතන ඉවත් කර ඇත) */}
-      <div className="flex flex-wrap items-center justify-end gap-3">
+      {/* Page Title + Create Order Button (පොඩි breadcrumb line එක ඉවත් කර ඇත) */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-[20px] font-semibold text-[#334155]">Orders</h1>
         <button
           onClick={() => navigate('/orders/create')}
           className="h-[40px] rounded-md bg-[#2563EB] px-4 text-[14px] font-medium text-white hover:bg-[#1D4ED8]"
@@ -124,7 +125,7 @@ export default function OrdersList() {
         />
       </div>
 
-      {/* Table */}
+      {/* Orders Table */}
       <div className="space-y-4 rounded-[10px] border border-[#E2E8F0] bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-3">

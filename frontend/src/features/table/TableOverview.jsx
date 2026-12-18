@@ -76,18 +76,23 @@ export default function TableOverview() {
 
   return (
     <div className="space-y-6">
-      {/* Tabs + Actions (Duplicate Breadcrumb & Heading ඉවත් කර ඇත) */}
+      {/* Page Title + Tabs + Actions (පොඩි breadcrumb line එක ඉවත් කර ඇත) */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white p-1">
-          <button className="rounded-md bg-[#2563EB] px-4 py-2 text-[14px] font-medium text-white">
-            Table Overview
-          </button>
-          <button
-            onClick={() => navigate('/tables/reservations')}
-            className="rounded-md px-4 py-2 text-[14px] font-medium text-[#334155] hover:bg-slate-50"
-          >
-            Reservations
-          </button>
+        <div>
+          <h1 className="text-[20px] font-semibold text-[#334155]">
+            Tables &amp; Reservations
+          </h1>
+          <div className="mt-3 flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white p-1 w-fit">
+            <button className="rounded-md bg-[#2563EB] px-4 py-2 text-[14px] font-medium text-white">
+              Table Overview
+            </button>
+            <button
+              onClick={() => navigate('/tables/reservations')}
+              className="rounded-md px-4 py-2 text-[14px] font-medium text-[#334155] hover:bg-slate-50"
+            >
+              Reservations
+            </button>
+          </div>
         </div>
 
         <div className="flex items-center gap-3">
