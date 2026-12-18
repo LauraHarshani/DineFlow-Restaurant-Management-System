@@ -1,70 +1,73 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { AuthProvider } from '../context/AuthContext';
-import ProtectedRoute from './ProtectedRoute';
-import PublicLayout from '../layouts/MainLayout/PublicLayout';
-import AdminLayout from '../layouts/MainLayout/AdminLayout';
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AuthProvider } from "../context/AuthContext";
+import ProtectedRoute from "./ProtectedRoute";
+import PublicLayout from "../layouts/MainLayout/PublicLayout";
+import AdminLayout from "../layouts/MainLayout/AdminLayout";
 
-import LoginPage from '../features/authentication/LoginPage';
-import UserProfilePage from '../features/authentication/UserProfilePage';
-import DashboardPage from '../features/dashboard/DashboardPage';
+import LoginPage from "../features/authentication/LoginPage";
+import UserProfilePage from "../features/authentication/UserProfilePage";
+import DashboardPage from "../features/dashboard/DashboardPage";
+import MenuManagementPage from "../features/menu/MenuManagementPage";
+import CustomerManagementPage from "../features/customers/CustomerManagementPage";
+import DiscountManagementPage from "../features/promotions/DiscountManagementPage";
 
-import EmployeeManagementPage from '../features/user-management/EmployeeManagementPage';
-import AddEmployeePage from '../features/user-management/AddEmployeePage';
-import EmployeeProfilePage from '../features/user-management/EmployeeProfilePage';
-import EditEmployeePage from '../features/user-management/EditEmployeePage';
+import EmployeeManagementPage from "../features/user-management/EmployeeManagementPage";
+import AddEmployeePage from "../features/user-management/AddEmployeePage";
+import EmployeeProfilePage from "../features/user-management/EmployeeProfilePage";
+import EditEmployeePage from "../features/user-management/EditEmployeePage";
 
-import AttendanceManagementPage from '../features/attendance/AttendanceManagementPage';
-import RecordAttendancePage from '../features/attendance/RecordAttendancePage';
-import EditAttendancePage from '../features/attendance/EditAttendancePage';
-import StaffAttendanceProfilePage from '../features/attendance/StaffAttendanceProfilePage';
+import AttendanceManagementPage from "../features/attendance/AttendanceManagementPage";
+import RecordAttendancePage from "../features/attendance/RecordAttendancePage";
+import EditAttendancePage from "../features/attendance/EditAttendancePage";
+import StaffAttendanceProfilePage from "../features/attendance/StaffAttendanceProfilePage";
 
-import SalesReportsPage from '../features/reports/SalesReportsPage';
+import SalesReportsPage from "../features/reports/SalesReportsPage";
 
 // Billing
-import BillingLayoutPage from '../features/billing/BillingLayoutPage';
-import BillingPaymentsPage from '../features/billing/pages/BillingPaymentsPage';
-import PaymentEntryPage from '../features/billing/pages/PaymentEntryPage';
-import PaymentResultPage from '../features/billing/pages/PaymentResultPage';
-import SplitBillingPage from '../features/billing/pages/SplitBillingPage';
-import InvoicesReceiptsPage from '../features/billing/pages/InvoicesReceiptsPage';
-import InvoiceDetailsPage from '../features/billing/pages/InvoiceDetailsPage';
-import RefundsManagementPage from '../features/billing/pages/RefundsManagementPage';
+import BillingLayoutPage from "../features/billing/BillingLayoutPage";
+import BillingPaymentsPage from "../features/billing/pages/BillingPaymentsPage";
+import PaymentEntryPage from "../features/billing/pages/PaymentEntryPage";
+import PaymentResultPage from "../features/billing/pages/PaymentResultPage";
+import SplitBillingPage from "../features/billing/pages/SplitBillingPage";
+import InvoicesReceiptsPage from "../features/billing/pages/InvoicesReceiptsPage";
+import InvoiceDetailsPage from "../features/billing/pages/InvoiceDetailsPage";
+import RefundsManagementPage from "../features/billing/pages/RefundsManagementPage";
 
 // Inventory
-import InventoryLayoutPage from '../features/inventory/InventoryLayoutPage';
-import InventoryManagementPage from '../features/inventory/pages/InventoryManagementPage';
-import InventoryItemDetailsPage from '../features/inventory/pages/InventoryItemDetailsPage';
-import StockAdjustmentsHistoryPage from '../features/inventory/pages/StockAdjustmentsHistoryPage';
-import DamagedWastedStockPage from '../features/inventory/pages/DamagedWastedStockPage';
-import ExpiryManagementPage from '../features/inventory/pages/ExpiryManagementPage';
+import InventoryLayoutPage from "../features/inventory/InventoryLayoutPage";
+import InventoryManagementPage from "../features/inventory/pages/InventoryManagementPage";
+import InventoryItemDetailsPage from "../features/inventory/pages/InventoryItemDetailsPage";
+import StockAdjustmentsHistoryPage from "../features/inventory/pages/StockAdjustmentsHistoryPage";
+import DamagedWastedStockPage from "../features/inventory/pages/DamagedWastedStockPage";
+import ExpiryManagementPage from "../features/inventory/pages/ExpiryManagementPage";
 
 // Suppliers
-import SupplierManagementPage from '../features/suppliers/pages/SupplierManagementPage';
+import SupplierManagementPage from "../features/suppliers/pages/SupplierManagementPage";
 
 // Purchase Orders
-import PurchaseOrdersPage from '../features/purchase-orders/pages/PurchaseOrdersPage';
-import CreatePurchaseOrderPage from '../features/purchase-orders/pages/CreatePurchaseOrderPage';
-import PurchaseOrderDetailsPage from '../features/purchase-orders/pages/PurchaseOrderDetailsPage';
+import PurchaseOrdersPage from "../features/purchase-orders/pages/PurchaseOrdersPage";
+import CreatePurchaseOrderPage from "../features/purchase-orders/pages/CreatePurchaseOrderPage";
+import PurchaseOrderDetailsPage from "../features/purchase-orders/pages/PurchaseOrderDetailsPage";
 
 // Stock Receiving
-import StockReceivingPage from '../features/stock-receiving/pages/StockReceivingPage';
+import StockReceivingPage from "../features/stock-receiving/pages/StockReceivingPage";
 
 // Tables & Reservations
-import TableOverview from '../features/table/TableOverview';
-import AddTable from '../features/table/AddTable';
-import ReservationsDashboard from '../features/reservation/ReservationsDashboard';
-import NewReservation from '../features/reservation/NewReservation';
+import TableOverview from "../features/table/TableOverview";
+import AddTable from "../features/table/AddTable";
+import ReservationsDashboard from "../features/reservation/ReservationsDashboard";
+import NewReservation from "../features/reservation/NewReservation";
 
 // Orders
-import OrdersList from '../features/orders/OrdersList';
-import CreateOrder from '../features/orders/CreateOrder';
-import OrderDetails from '../features/orders/OrderDetails';
+import OrdersList from "../features/orders/OrdersList";
+import CreateOrder from "../features/orders/CreateOrder";
+import OrderDetails from "../features/orders/OrderDetails";
 
 // Kitchen (KDS)
-import KdsBoard from '../features/kitchen/KdsBoard';
-import FoodPreparationStatus from '../features/kitchen/FoodPreparationStatus';
+import KdsBoard from "../features/kitchen/KdsBoard";
+import FoodPreparationStatus from "../features/kitchen/FoodPreparationStatus";
 
-import { ALL_STAFF_ROLES, ROLES } from '../constants/roles';
+import { ALL_STAFF_ROLES, ROLES } from "../constants/roles";
 
 function PlaceholderPage({ title, description }) {
   return (
@@ -93,21 +96,39 @@ export default function AppRoutes() {
             />
             <Route
               path="/menu"
-              element={<PlaceholderPage title="Menu" description="Browse restaurant menu items." />}
+              element={
+                <PlaceholderPage
+                  title="Menu"
+                  description="Browse restaurant menu items."
+                />
+              }
             />
             <Route
               path="/about"
-              element={<PlaceholderPage title="About Us" description="Our restaurant story." />}
+              element={
+                <PlaceholderPage
+                  title="About Us"
+                  description="Our restaurant story."
+                />
+              }
             />
             <Route
               path="/reservations"
               element={
-                <PlaceholderPage title="Table Reservations" description="Book a table online." />
+                <PlaceholderPage
+                  title="Table Reservations"
+                  description="Book a table online."
+                />
               }
             />
             <Route
               path="/contact"
-              element={<PlaceholderPage title="Contact Us" description="Reach out to DineFlow." />}
+              element={
+                <PlaceholderPage
+                  title="Contact Us"
+                  description="Reach out to DineFlow."
+                />
+              }
             />
             <Route
               path="/reviews"
@@ -130,7 +151,10 @@ export default function AppRoutes() {
             <Route
               path="/qr-menu"
               element={
-                <PlaceholderPage title="Scan Table QR" description="Table QR ordering interface." />
+                <PlaceholderPage
+                  title="Scan Table QR"
+                  description="Table QR ordering interface."
+                />
               }
             />
           </Route>
@@ -143,10 +167,22 @@ export default function AppRoutes() {
             <Route element={<AdminLayout />}>
               {/* All authenticated staff */}
               <Route path="/dashboard" element={<DashboardPage />} />
-              <Route path="/attendance" element={<AttendanceManagementPage />} />
-              <Route path="/attendance/record" element={<RecordAttendancePage />} />
-              <Route path="/attendance/:id/edit" element={<EditAttendancePage />} />
-              <Route path="/attendance/staff/:id" element={<StaffAttendanceProfilePage />} />
+              <Route
+                path="/attendance"
+                element={<AttendanceManagementPage />}
+              />
+              <Route
+                path="/attendance/record"
+                element={<RecordAttendancePage />}
+              />
+              <Route
+                path="/attendance/:id/edit"
+                element={<EditAttendancePage />}
+              />
+              <Route
+                path="/attendance/staff/:id"
+                element={<StaffAttendanceProfilePage />}
+              />
               <Route path="/profile" element={<UserProfilePage />} />
 
               <Route
@@ -163,7 +199,12 @@ export default function AppRoutes() {
               <Route
                 element={
                   <ProtectedRoute
-                    allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.CASHIER, ROLES.WAITER]}
+                    allowedRoles={[
+                      ROLES.ADMIN,
+                      ROLES.MANAGER,
+                      ROLES.CASHIER,
+                      ROLES.WAITER,
+                    ]}
                   />
                 }
               >
@@ -177,42 +218,56 @@ export default function AppRoutes() {
                 <Route path="/tables/add" element={<AddTable />} />
 
                 {/* Reservations */}
-                <Route path="/tables/reservations" element={<ReservationsDashboard />} />
-                <Route path="/tables/reservations/new" element={<NewReservation />} />
+                <Route
+                  path="/tables/reservations"
+                  element={<ReservationsDashboard />}
+                />
+                <Route
+                  path="/tables/reservations/new"
+                  element={<NewReservation />}
+                />
               </Route>
 
               {/* Kitchen Display System */}
               <Route
                 element={
-                  <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.KITCHEN]} />
+                  <ProtectedRoute
+                    allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.KITCHEN]}
+                  />
                 }
               >
                 <Route path="/kitchen" element={<KdsBoard />} />
-                <Route path="/kitchen/preparation-status" element={<FoodPreparationStatus />} />
+                <Route
+                  path="/kitchen/preparation-status"
+                  element={<FoodPreparationStatus />}
+                />
               </Route>
 
               {/* Customers & Billing */}
               <Route
                 element={
-                  <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.CASHIER]} />
+                  <ProtectedRoute
+                    allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.CASHIER]}
+                  />
                 }
               >
-                <Route
-                  path="/customers"
-                  element={
-                    <PlaceholderPage title="Customers" description="Customer directory and history." />
-                  }
-                />
+                <Route path="/customers" element={<CustomerManagementPage />} />
 
                 <Route path="/billing" element={<BillingLayoutPage />}>
                   <Route index element={<BillingPaymentsPage />} />
-                  <Route path="payment/:orderId" element={<PaymentEntryPage />} />
+                  <Route
+                    path="payment/:orderId"
+                    element={<PaymentEntryPage />}
+                  />
                   <Route
                     path="payment-result/:orderId/:transactionId"
                     element={<PaymentResultPage />}
                   />
                   <Route path="invoices" element={<InvoicesReceiptsPage />} />
-                  <Route path="invoices/:orderId" element={<InvoiceDetailsPage />} />
+                  <Route
+                    path="invoices/:orderId"
+                    element={<InvoiceDetailsPage />}
+                  />
                   <Route path="split" element={<SplitBillingPage />} />
                   <Route path="split/:orderId" element={<SplitBillingPage />} />
                   <Route path="refunds" element={<RefundsManagementPage />} />
@@ -230,55 +285,81 @@ export default function AppRoutes() {
                 <Route path="/inventory" element={<InventoryLayoutPage />}>
                   <Route index element={<InventoryManagementPage />} />
 
-                  <Route path="adjustments" element={<StockAdjustmentsHistoryPage />} />
-                  <Route path="history" element={<StockAdjustmentsHistoryPage />} />
+                  <Route
+                    path="adjustments"
+                    element={<StockAdjustmentsHistoryPage />}
+                  />
+                  <Route
+                    path="history"
+                    element={<StockAdjustmentsHistoryPage />}
+                  />
 
-                  <Route path="damaged-wasted" element={<DamagedWastedStockPage />} />
+                  <Route
+                    path="damaged-wasted"
+                    element={<DamagedWastedStockPage />}
+                  />
                   <Route path="expiry" element={<ExpiryManagementPage />} />
 
-                  <Route path="suppliers" element={<SupplierManagementPage />} />
+                  <Route
+                    path="suppliers"
+                    element={<SupplierManagementPage />}
+                  />
 
-                  <Route path="purchase-orders" element={<PurchaseOrdersPage />} />
-                  <Route path="purchase-orders/new" element={<CreatePurchaseOrderPage />} />
-                  <Route path="purchase-orders/:orderId" element={<PurchaseOrderDetailsPage />} />
+                  <Route
+                    path="purchase-orders"
+                    element={<PurchaseOrdersPage />}
+                  />
+                  <Route
+                    path="purchase-orders/new"
+                    element={<CreatePurchaseOrderPage />}
+                  />
+                  <Route
+                    path="purchase-orders/:orderId"
+                    element={<PurchaseOrderDetailsPage />}
+                  />
 
                   <Route path="receiving" element={<StockReceivingPage />} />
 
-                  <Route path=":itemId" element={<InventoryItemDetailsPage />} />
+                  <Route
+                    path=":itemId"
+                    element={<InventoryItemDetailsPage />}
+                  />
                 </Route>
               </Route>
 
               {/* Employees */}
               <Route
                 element={
-                  <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.HR]} />
+                  <ProtectedRoute
+                    allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.HR]}
+                  />
                 }
               >
                 <Route path="/employees" element={<EmployeeManagementPage />} />
                 <Route path="/employees/new" element={<AddEmployeePage />} />
-                <Route path="/employees/:id" element={<EmployeeProfilePage />} />
-                <Route path="/employees/:id/edit" element={<EditEmployeePage />} />
+                <Route
+                  path="/employees/:id"
+                  element={<EmployeeProfilePage />}
+                />
+                <Route
+                  path="/employees/:id/edit"
+                  element={<EditEmployeePage />}
+                />
               </Route>
 
               {/* Admin & Manager Only */}
-              <Route element={<ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER]} />}>
+              <Route
+                element={
+                  <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER]} />
+                }
+              >
                 <Route
                   path="/menu-management"
-                  element={
-                    <PlaceholderPage
-                      title="Menu & QR"
-                      description="Manage menu items and table QR codes."
-                    />
-                  }
+                  element={<MenuManagementPage />}
                 />
                 <Route
                   path="/promotions"
-                  element={
-                    <PlaceholderPage
-                      title="Discounts & Loyalty"
-                      description="Promotions and loyalty rewards."
-                    />
-                  }
+                  element={<DiscountManagementPage />}
                 />
                 <Route path="/reports" element={<SalesReportsPage />} />
               </Route>
