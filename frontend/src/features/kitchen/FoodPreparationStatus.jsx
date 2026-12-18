@@ -88,7 +88,14 @@ export default function FoodPreparationStatus() {
 
   return (
     <div className="space-y-6">
-      {/* Station Pills + Controls (Duplicate Breadcrumb & Heading ඉවත් කර ඇත) */}
+      {/* Page Title (පොඩි breadcrumb line එක ඉවත් කර ඇත) */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-[20px] font-semibold text-[#334155]">
+          Food Preparation Status
+        </h1>
+      </div>
+
+      {/* Station Pills + Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {STATIONS.map((st) => (

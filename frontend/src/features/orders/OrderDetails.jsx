@@ -35,9 +35,12 @@ export default function OrderDetails() {
   if (!order) {
     return (
       <div className="space-y-4">
-        <button onClick={() => navigate('/orders')} className="text-[13px] text-[#2563EB]">
-          ← Back to Orders
-        </button>
+        <div className="space-y-1">
+          <button onClick={() => navigate('/orders')} className="text-[13px] text-[#2563EB]">
+            ← Back to Orders
+          </button>
+          <h1 className="text-[20px] font-semibold text-[#334155]">Order Details</h1>
+        </div>
         <p className="text-[14px] text-[#64748B]">Order not found.</p>
       </div>
     );
@@ -80,16 +83,21 @@ export default function OrderDetails() {
 
   return (
     <div className="space-y-5">
-      <button
-        onClick={() => navigate('/orders')}
-        className="text-[13px] text-[#64748B] hover:text-[#334155]"
-      >
-        ← Back to Orders
-      </button>
+      <div className="space-y-1">
+        <button
+          onClick={() => navigate('/orders')}
+          className="text-[13px] text-[#64748B] hover:text-[#334155]"
+        >
+          ← Back to Orders
+        </button>
+        <h1 className="text-[20px] font-semibold text-[#334155]">
+          Order Details · #{order.id}
+        </h1>
+      </div>
 
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-[10px] border border-[#E2E8F0] bg-white p-5">
         <div>
-          <h1 className="text-[20px] font-semibold text-[#334155]">#{order.id}</h1>
+          <p className="text-[16px] font-semibold text-[#334155]">#{order.id}</p>
           <p className="mt-1 text-[13px] text-[#64748B]">
             {order.type} ·{' '}
             {order.tableId ? `Table ${order.tableId}` : order.counterNo || 'Takeaway'} · Waiter:{' '}
