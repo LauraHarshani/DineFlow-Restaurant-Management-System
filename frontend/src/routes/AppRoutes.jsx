@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from '../context/AuthContext';
 import ProtectedRoute from './ProtectedRoute';
@@ -49,6 +48,21 @@ import PurchaseOrderDetailsPage from '../features/purchase-orders/pages/Purchase
 
 // Stock Receiving
 import StockReceivingPage from '../features/stock-receiving/pages/StockReceivingPage';
+
+// Tables & Reservations
+import TableOverview from '../features/table/TableOverview';
+import AddTable from '../features/table/AddTable';
+import ReservationsDashboard from '../features/reservation/ReservationsDashboard';
+import NewReservation from '../features/reservation/NewReservation';
+
+// Orders
+import OrdersList from '../features/orders/OrdersList';
+import CreateOrder from '../features/orders/CreateOrder';
+import OrderDetails from '../features/orders/OrderDetails';
+
+// Kitchen (KDS)
+import KdsBoard from '../features/kitchen/KdsBoard';
+import FoodPreparationStatus from '../features/kitchen/FoodPreparationStatus';
 
 import { ALL_STAFF_ROLES, ROLES } from '../constants/roles';
 
@@ -127,7 +141,7 @@ export default function AppRoutes() {
                 }
               />
 
-              {/* Orders & Tables */}
+              {/* Orders & Tables & Reservations */}
               <Route
                 element={
                   <ProtectedRoute
@@ -135,19 +149,18 @@ export default function AppRoutes() {
                   />
                 }
               >
-                <Route
-                  path="/orders"
-                  element={<PlaceholderPage title="Orders" description="Order management module." />}
-                />
-                <Route
-                  path="/tables"
-                  element={
-                    <PlaceholderPage
-                      title="Tables & Reservations"
-                      description="Table status and reservations."
-                    />
-                  }
-                />
+                {/* Orders */}
+                <Route path="/orders" element={<OrdersList />} />
+                <Route path="/orders/create" element={<CreateOrder />} />
+                <Route path="/orders/:orderId" element={<OrderDetails />} />
+
+                {/* Tables */}
+                <Route path="/tables" element={<TableOverview />} />
+                <Route path="/tables/add" element={<AddTable />} />
+
+                {/* Reservations */}
+                <Route path="/tables/reservations" element={<ReservationsDashboard />} />
+                <Route path="/tables/reservations/new" element={<NewReservation />} />
               </Route>
 
               {/* Kitchen Display System */}
@@ -156,12 +169,8 @@ export default function AppRoutes() {
                   <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER, ROLES.KITCHEN]} />
                 }
               >
-                <Route
-                  path="/kitchen"
-                  element={
-                    <PlaceholderPage title="Kitchen (KDS)" description="Real-time kitchen display." />
-                  }
-                />
+                <Route path="/kitchen" element={<KdsBoard />} />
+                <Route path="/kitchen/preparation-status" element={<FoodPreparationStatus />} />
               </Route>
 
               {/* Customers & Billing */}
@@ -188,10 +197,7 @@ export default function AppRoutes() {
                   <Route path="invoices/:orderId" element={<InvoiceDetailsPage />} />
                   <Route path="split" element={<SplitBillingPage />} />
                   <Route path="split/:orderId" element={<SplitBillingPage />} />
-                  <Route
-                      path="refunds"
-                      element={<RefundsManagementPage />}
-                    />
+                  <Route path="refunds" element={<RefundsManagementPage />} />
                 </Route>
               </Route>
 
@@ -206,51 +212,21 @@ export default function AppRoutes() {
                 <Route path="/inventory" element={<InventoryLayoutPage />}>
                   <Route index element={<InventoryManagementPage />} />
 
-                  <Route
-                    path="adjustments"
-                    element={<StockAdjustmentsHistoryPage />}
-                  />
-                  <Route
-                    path="history"
-                    element={<StockAdjustmentsHistoryPage />}
-                  />
+                  <Route path="adjustments" element={<StockAdjustmentsHistoryPage />} />
+                  <Route path="history" element={<StockAdjustmentsHistoryPage />} />
 
-                  <Route
-                    path="damaged-wasted"
-                    element={<DamagedWastedStockPage />}
-                  />
-                  <Route
-                    path="expiry"
-                    element={<ExpiryManagementPage />}
-                  />
+                  <Route path="damaged-wasted" element={<DamagedWastedStockPage />} />
+                  <Route path="expiry" element={<ExpiryManagementPage />} />
 
-                  <Route
-                    path="suppliers"
-                    element={<SupplierManagementPage />}
-                  />
+                  <Route path="suppliers" element={<SupplierManagementPage />} />
 
-                  <Route
-                    path="purchase-orders"
-                    element={<PurchaseOrdersPage />}
-                  />
-                  <Route
-                    path="purchase-orders/new"
-                    element={<CreatePurchaseOrderPage />}
-                  />
-                  <Route
-                    path="purchase-orders/:orderId"
-                    element={<PurchaseOrderDetailsPage />}
-                  />
+                  <Route path="purchase-orders" element={<PurchaseOrdersPage />} />
+                  <Route path="purchase-orders/new" element={<CreatePurchaseOrderPage />} />
+                  <Route path="purchase-orders/:orderId" element={<PurchaseOrderDetailsPage />} />
 
-                  <Route
-                    path="receiving"
-                    element={<StockReceivingPage />}
-                  />
+                  <Route path="receiving" element={<StockReceivingPage />} />
 
-                  <Route
-                    path=":itemId"
-                    element={<InventoryItemDetailsPage />}
-                  />
+                  <Route path=":itemId" element={<InventoryItemDetailsPage />} />
                 </Route>
               </Route>
 
