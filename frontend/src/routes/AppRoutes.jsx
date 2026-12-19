@@ -67,6 +67,7 @@ import TableOverview from "../features/table/TableOverview";
 import AddTable from "../features/table/AddTable";
 import ReservationsDashboard from "../features/reservation/ReservationsDashboard";
 import NewReservation from "../features/reservation/NewReservation";
+import PublicTableReservation from "../features/reservation/PublicTableReservation";
 
 // Orders
 import OrdersList from "../features/orders/OrdersList";
@@ -99,15 +100,7 @@ export default function AppRoutes() {
               <Route path="/" element={<HomePage />} />
               <Route path="/menu" element={<CustomerMenuPage />} />
               <Route path="/about" element={<AboutUsPage />} />
-              <Route
-                path="/reservations"
-                element={
-                  <PlaceholderPage
-                    title="Table Reservations"
-                    description="Book a table online."
-                  />
-                }
-              />
+              <Route path="/reservations" element={<PublicTableReservation />} />
               <Route path="/contact" element={<ContactUsPage />} />
               <Route path="/reviews" element={<ReviewsLoyaltyPage />} />
               <Route path="/cart" element={<CartPage />} />
@@ -318,9 +311,7 @@ export default function AppRoutes() {
                 {/* Admin & Manager Only */}
                 <Route
                   element={
-                    <ProtectedRoute
-                      allowedRoles={[ROLES.ADMIN, ROLES.MANAGER]}
-                    />
+                    <ProtectedRoute allowedRoles={[ROLES.ADMIN, ROLES.MANAGER]} />
                   }
                 >
                   <Route
