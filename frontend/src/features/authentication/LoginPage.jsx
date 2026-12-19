@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { UtensilsCrossed, ShieldCheck } from 'lucide-react';
+import { UtensilsCrossed, ShieldCheck, X } from 'lucide-react';
 import Button from '../../components/common/Button';
 import InputField from '../../components/common/InputField';
 import Checkbox from '../../components/common/Checkbox';
@@ -30,6 +30,12 @@ export default function LoginPage() {
   const [role, setRole] = useState(ROLES.ADMIN);
   const [error, setError] = useState('');
 
+  // Forgot password modal state
+  const [forgotOpen, setForgotOpen] = useState(false);
+  const [resetIdentifier, setResetIdentifier] = useState('');
+  const [resetError, setResetError] = useState('');
+  const [resetSent, setResetSent] = useState(false);
+
   const from = location.state?.from?.pathname || '/dashboard';
 
   const handleSubmit = (e) => {
@@ -46,6 +52,24 @@ export default function LoginPage() {
       role,
     });
     navigate(from, { replace: true });
+  };
+
+  const openForgotModal = () => {
+    setResetIdentifier(email);
+    setResetError('');
+    setResetSent(false);
+    setForgotOpen(true);
+  };
+
+  const handleForgotSubmit = (e) => {
+    e.preventDefault();
+    if (!resetIdentifier.trim()) {
+      setResetError('Please enter your email or username.');
+      return;
+    }
+
+    setResetError('');
+    setResetSent(true);
   };
 
   return (
@@ -128,9 +152,7 @@ export default function LoginPage() {
               />
               <button
                 type="button"
-                onClick={() =>
-                  setError('Please contact your Restaurant Admin to reset your password.')
-                }
+                onClick={openForgotModal}
                 className="text-[13px] font-medium text-primary hover:underline"
               >
                 Forgot password?
@@ -158,6 +180,76 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
+
+      {/* Forgot Password Modal */}
+      {forgotOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 px-4">
+          <div className="w-full max-w-[400px] rounded-[10px] border border-divider bg-white p-6 shadow-lg">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="text-[18px] font-semibold text-slate-900">Reset Password</h2>
+                <p className="mt-1 text-[12px] text-muted">
+                  Enter your email or username to request a password reset from your Admin.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setForgotOpen(false)}
+                aria-label="Close reset password modal"
+                className="rounded-[6px] p-1 text-muted hover:bg-slate-100 hover:text-slate-900"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {resetError && (
+              <div className="mt-4 rounded-[6px] bg-danger-light px-3 py-2 text-xs font-medium text-danger">
+                {resetError}
+              </div>
+            )}
+
+            {resetSent ? (
+              <div className="mt-4 space-y-4">
+                <div className="rounded-[6px] bg-green-50 px-3.5 py-3 text-xs leading-relaxed text-green-800">
+                  Reset request noted for <strong>{resetIdentifier}</strong>. Please contact your
+                  Restaurant Admin to complete the password reset.
+                </div>
+                <Button
+                  type="button"
+                  variant="primary"
+                  className="w-full"
+                  onClick={() => setForgotOpen(false)}
+                >
+                  Back to Sign In
+                </Button>
+              </div>
+            ) : (
+              <form onSubmit={handleForgotSubmit} className="mt-4 space-y-4">
+                <InputField
+                  label="Email or Username"
+                  type="text"
+                  value={resetIdentifier}
+                  onChange={setResetIdentifier}
+                  placeholder="e.g. admin@dineflow.lk"
+                />
+
+                <div className="flex items-center justify-end gap-2 pt-1">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={() => setForgotOpen(false)}
+                  >
+                    Cancel
+                  </Button>
+                  <Button type="submit" variant="primary">
+                    Send Request
+                  </Button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
