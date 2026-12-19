@@ -54,6 +54,7 @@ import TableOverview from '../features/table/TableOverview';
 import AddTable from '../features/table/AddTable';
 import ReservationsDashboard from '../features/reservation/ReservationsDashboard';
 import NewReservation from '../features/reservation/NewReservation';
+import PublicTableReservation from '../features/reservation/PublicTableReservation';
 
 // Orders
 import OrdersList from '../features/orders/OrdersList';
@@ -101,9 +102,7 @@ export default function AppRoutes() {
             />
             <Route
               path="/reservations"
-              element={
-                <PlaceholderPage title="Table Reservations" description="Book a table online." />
-              }
+              element={<PublicTableReservation />}
             />
             <Route
               path="/contact"
