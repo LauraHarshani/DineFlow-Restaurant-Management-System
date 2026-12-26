@@ -62,3 +62,67 @@ model AuditLog {
   @@index([userId])
   @@index([entity, createdAt])
 }
+
+model Customer {
+  id           Int                @id @default(autoincrement())
+  fullName     String
+  email        String             @unique
+  phone        String?
+  passwordHash String
+  isActive     Boolean            @default(true)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  feedbacks    CustomerFeedback[]
+}
+
+model MenuCategory {
+  id          Int        @id @default(autoincrement())
+  name        String     @unique
+  description String?
+  sortOrder   Int        @default(0)
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  items       MenuItem[]
+}
+
+model MenuItem {
+  id          Int                @id @default(autoincrement())
+  categoryId  Int
+  name        String
+  description String?
+  basePrice   Decimal            @db.Decimal(10, 2)
+  isAvailable Boolean            @default(true)
+  dietaryTags String?
+  imageUrl    String?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  category    MenuCategory       @relation(fields: [categoryId], references: [id])
+  variations  MenuVariation[]
+  feedbacks   CustomerFeedback[]
+
+  @@index([categoryId, isAvailable])
+}
+
+model MenuVariation {
+  id          Int      @id @default(autoincrement())
+  menuItemId  Int
+  name        String
+  priceDelta  Decimal  @db.Decimal(10, 2) @default(0.00)
+  isAvailable Boolean  @default(true)
+  menuItem    MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+}
+
+model CustomerFeedback {
+  id         Int       @id @default(autoincrement())
+  customerId Int
+  menuItemId Int?
+  orderRef   String?
+  rating     Int
+  comment    String?
+  createdAt  DateTime  @default(now())
+  customer   Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  menuItem   MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+
+  @@index([menuItemId])
+}
