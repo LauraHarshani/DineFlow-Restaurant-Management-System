@@ -3,6 +3,9 @@ import cors from "cors";
 import { env } from "./config/env.js";
 import authRoutes from "./routes/authRoutes.js";
 import employeeRoutes from "./routes/employeeRoutes.js";
+import customerRoutes from "./routes/customerRoutes.js";
+import menuRoutes from "./routes/menuRoutes.js";
+import feedbackRoutes from "./routes/feedbackRoutes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { AppError } from "./utils/AppError.js";
 
@@ -31,7 +34,9 @@ app.get("/api/health", (req, res) => {
 // Mount authentication and employee routes
 app.use("/api/auth", authRoutes);
 app.use("/api/employees", employeeRoutes);
-
+app.use("/api/customers", customerRoutes);
+app.use("/api/menu", menuRoutes);
+app.use("/api/feedback", feedbackRoutes);
 // Handle unknown routes with a 404 error
 app.use((req, res, next) => {
   next(new AppError(`Route ${req.originalUrl} not found`, 404));
